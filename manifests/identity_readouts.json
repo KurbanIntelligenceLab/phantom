@@ -1,0 +1,133 @@
+{
+"note": "Identity readout for detectors whose pipeline outputs their native score (D3, training-free), 2026-10-25.",
+"datasets": {
+"aigvd": {
+"folds": {
+"0": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"1": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"2": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"3": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"4": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+}
+}
+},
+"gvb": {
+"folds": {
+"0": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"1": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"2": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"3": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+},
+"4": {
+"readout": {
+"median": [
+0.0
+],
+"w": [
+1.0
+],
+"b": 0.0
+},
+"tau": 0.0
+}
+}
+}
+}
+}

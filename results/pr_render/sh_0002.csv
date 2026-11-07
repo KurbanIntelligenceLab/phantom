@@ -1,0 +1,2 @@
+task,role,pipe,dataset,fold,clip_id,generator,tau,score_clean,score_fo,score_zo,linf_fo,linf_zo,t_show,t_untouched,blocks_changed_zo,blocks_changed_untouched
+2,gallery,mv_cnn,aigvd,0,HunyuanVideo__LCezQSW95Pc_61_0to122,HunyuanVideo,0.6867828544828363,1.6721235074561034,0.0823524359791466,0.6555041951522078,8,1,9,2,3329,353

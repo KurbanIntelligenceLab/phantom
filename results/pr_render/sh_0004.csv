@@ -1,0 +1,2 @@
+task,role,pipe,dataset,fold,clip_id,generator,tau,score_clean,score_fo,score_zo,linf_fo,linf_zo,t_show,t_untouched,blocks_changed_zo,blocks_changed_untouched
+4,gallery,mv_cnn,aigvd,0,Pyramid-Flow__7Td3Q9-bMSc_3_0to127,Pyramid-Flow,0.6867828544828363,0.986398331535863,0.8324215112747674,0.6861086223854439,8,1,5,1,2807,230

@@ -1,0 +1,3 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__wWckHH3_Y28_13_0to154,AccVideo,mv_mobile,rays_5k,5.625136564429981,1.7512945387737737,inf,,5000,1098.29,5.625136564429981,,,,,,,,[]
+ok,aigvd,0,Cogvideox1.5__ZMG1LSAae8Y_7_126to252,Cogvideox1.5,mv_mobile,rays_5k,5.467877526738207,1.7512945387737737,inf,,5000,1688.99,5.467877526738207,,,,,,,,[]

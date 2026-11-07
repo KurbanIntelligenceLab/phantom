@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__lvRpc8KNt_k_28_0to119,AccVideo,mv_mobile,square_10k,3.209508301168997,1.7512945387737737,1,80,80,90.05,1.72347593604478,1,0.3391902091238702,0.1150499979654948,57.52193745543164,5.775473255198449e-05,0.998894,99.578117,"[{""budget"":1,""evaded"":true,""score"":1.72347593604478,""queries"":80,""seconds"":89.446,""linf_levels"":1}]"

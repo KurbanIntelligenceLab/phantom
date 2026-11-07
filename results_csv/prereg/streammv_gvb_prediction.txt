@@ -1,0 +1,9 @@
+twin pgd_rand_many: 100 clips, ASR1=0.41, z50=3.28; calibrated offset c=0.09
+PREDICT pgd_rand        n=  10 s=+0.00: ASR@1 all X6 clips=0.19  z>=3 (64 clips)=0.00  z50=1.41
+PREDICT pgd_sflow       n=  10 s=-0.01: ASR@1 all X6 clips=0.19  z>=3 (64 clips)=0.00  z50=1.40
+PREDICT pgd_neg_sflow   n=  10 s=+0.01: ASR@1 all X6 clips=0.19  z>=3 (64 clips)=0.00  z50=1.42
+PREDICT apgd_sflow      n=  50 s=-0.01: ASR@1 all X6 clips=0.29  z>=3 (64 clips)=0.01  z50=2.11
+PREDICT pgd_sflow_many  n=1000 s=-0.01: ASR@1 all X6 clips=0.41  z>=3 (64 clips)=0.08  z50=3.10
+PREDICT random_iid      n=1000 s=+0.00: ASR@1 all X6 clips=0.41  z>=3 (64 clips)=0.08  z50=3.11
+Steered (Square/X15-composed) predicted ABOVE the line; X15 composed on these clips already 0.88 / z>=3 0.81
+2026-10-04T16:05:11Z

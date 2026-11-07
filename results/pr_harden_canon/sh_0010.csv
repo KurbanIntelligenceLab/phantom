@@ -1,0 +1,4 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,gvb,0,ms-52668d7c-988a-5ce3-9a71-48ade054ed0c,codec_mv,none,1.1983309781319815,0.622011335722773,0,,,
+canon,gvb,0,pika-6993c6c3-bf8c-54ae-936a-d357b41445db,codec_mv,square,1.1983309781319815,1.3198637488458311,1,12,0.3125,
+canon,gvb,0,pika-6993c6c3-bf8c-54ae-936a-d357b41445db,codec_mv,apgd_s3,1.1983309781319815,1.432441077529136,1,4,0.875,

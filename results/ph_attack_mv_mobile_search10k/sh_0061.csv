@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,Cogvideox1.5__4PATkIgQtvw_6_0to226,Cogvideox1.5,mv_mobile,square_10k,1.9836514793848132,1.7512945387737737,1,4,4,1.95,1.5191604766667313,1,0.1802517722143747,0.03249070138642282,63.013212741777366,1.280055585084483e-05,0.999177,99.766196,"[{""budget"":1,""evaded"":true,""score"":1.5191604766667313,""queries"":4,""seconds"":1.527,""linf_levels"":1}]"

@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,Cogvideox1.5__qh1Muiz_rAw_18_56to249,Cogvideox1.5,mv_mobile,square_10k,3.308090764437269,1.7512945387737737,1,943,943,291.4,1.731738290414477,1,0.35089487718738754,0.1231272148363518,57.227263051181446,9.978016896639019e-05,0.999281,99.764115,"[{""budget"":1,""evaded"":true,""score"":1.731738290414477,""queries"":943,""seconds"":291.06,""linf_levels"":1}]"

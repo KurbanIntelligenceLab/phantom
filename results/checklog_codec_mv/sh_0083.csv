@@ -1,0 +1,5 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,gvb,0,t2vz-00f6100d-7a0f-5282-844c-663b943cf6bd,t2vz,codec_mv,pgd_s3,3.014679234844459,1.1420146844976546,inf,,10,90.14,1.584757293993965,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.584757293993965,""queries"":10,""seconds"":88.979}]"
+ok,gvb,0,t2vz-00f6100d-7a0f-5282-844c-663b943cf6bd,t2vz,codec_mv,pgd_rand,3.014679234844459,1.1420146844976546,inf,,10,10.18,1.9124394982252002,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.9124394982252002,""queries"":10,""seconds"":10.184}]"
+ok,gvb,0,vc-610d9bdb-9d70-5819-891f-61fc571d16da,vc2,codec_mv,pgd_s3,2.6983091569843807,1.1420146844976546,inf,,10,89.07,1.7884802999517837,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.7884802999517837,""queries"":10,""seconds"":87.956}]"
+ok,gvb,0,vc-610d9bdb-9d70-5819-891f-61fc571d16da,vc2,codec_mv,pgd_rand,2.6983091569843807,1.1420146844976546,inf,,10,11.15,1.5723615973239875,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.5723615973239875,""queries"":10,""seconds"":11.149}]"

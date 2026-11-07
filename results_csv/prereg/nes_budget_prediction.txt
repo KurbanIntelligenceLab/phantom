@@ -1,0 +1,22 @@
+PRE-SPECIFIED PREDICTION: NES at larger query budgets on STREAM-MV (review R2-W1, 2026-10-11)
+Frozen before any NES-5k/NES-10k run exists (jobs not yet defined; clusters in maintenance).
+
+Attack: NES as in the paper (25 antithetic pairs of Gaussian noise, sigma = 1/255 on an 8-pixel grid per frame and
+channel with nearest-neighbor upsampling, sign step eps/4 taken whether or not it helps, one realized check per step),
+with n_queries = 5,000 (98 realized checks) and 10,000 (196 realized checks). Budget 1/255 only.
+Clips: STREAM-MV, fold 0, the clips with a measured margin z and a measured 1,000-check random twin
+(100 per benchmark: the first 100 attack-set clips of GenVidBench and of AIGVDBench).
+Metric: reach z50, the root of a probit fit of evasion at 1/255 against z over these clips (analysis/pr_law.probit_z50).
+
+Prediction (shifted-lottery law, no free parameter): NES's reach beyond the random twin with the same number of checks
+stays at its value measured with 1,000 queries (19 checks), so
+  z50(NES, n) = z50(twin truncated at n checks) + dz50(NES, 19 checks).
+Inputs (measured, results_csv/pr_twin.csv and pgd_rand_many):
+  GVB:   dz50(NES,19) = 1.32; twin z50 at 98 checks = 2.14, at 196 checks = 2.38
+  AIGVD: dz50(NES,19) = 1.22; twin z50 at 98 checks = 3.25, at 196 checks = 3.36
+PREDICTED z50:
+  GVB:   NES-5k 3.47   NES-10k 3.70
+  AIGVD: NES-5k 4.46   NES-10k 4.58
+Tolerance: +-0.5 in z50 (the law's band). A prediction holds if the observed z50 lies within it.
+Secondary (stated, not scored): NES-10k stays far below Square on GVB (Square evades 87% of these clips at 1/255,
+NES-1k 35%), so adding NES-10k to the standard gradient evaluation still leaves most of the phantom.

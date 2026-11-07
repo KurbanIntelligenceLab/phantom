@@ -1,0 +1,16 @@
+pipe,quantile,dataset,fold,clip_id,generator,margin,t,n_frames,height,width
+clip_lp,0.5,gvb,0,pika-6d91a8fa-7785-5cfa-b6ad-07adfb061280,pika,13.3264,5,11,512,512
+clip_lp,0.1,gvb,0,ms-60a461b5-5d09-5e60-9708-f2d737a12e3a,ms,6.0584,5,11,512,512
+clip_lp,0.3,gvb,0,t2vz-435b19da-e021-5008-99c0-a7f12993f39d,t2vz,9.34,5,11,512,512
+clip_lp,0.7,gvb,0,t2vz-075d4c87-47d6-5d5d-bb90-c81b6c4fdb5b,t2vz,14.6671,5,11,512,512
+clip_lp,0.9,gvb,0,t2vz-34d72ccb-3c9a-539c-81cc-ac4b03e0c972,t2vz,21.4387,5,11,512,512
+codec_mv,0.5,gvb,0,pika-6993c6c3-bf8c-54ae-936a-d357b41445db,pika,0.503,5,11,512,512
+codec_mv,0.1,gvb,0,t2vz-30a5d6b5-c94f-55e6-9e4f-fd9a0a5f16ec,t2vz,0.0884,5,11,512,512
+codec_mv,0.3,gvb,0,ms-2d136a10-2c94-569f-ba89-2bb1f435bb68,ms,0.2791,5,11,512,512
+codec_mv,0.7,gvb,0,vc-483063f4-09d1-526f-b471-43a6c38c0556,vc2,0.8692,5,11,512,512
+codec_mv,0.9,gvb,0,vc-20da28eb-6f74-55b1-908f-1aaa799b325d,vc2,1.3661,5,11,512,512
+mv_cnn,0.5,gvb,0,ms-413ff32d-c731-59b0-91c3-ce127cb41d9a,ms,1.4738,5,11,512,512
+mv_cnn,0.1,gvb,0,ms-1a47b680-98c2-5db7-bebd-5f45ddf5cc59,ms,0.1374,5,11,512,512
+mv_cnn,0.3,gvb,0,ms-351c8b3b-f394-5010-87a1-fb6b1f6d4a1e,ms,0.6399,5,11,512,512
+mv_cnn,0.7,gvb,0,t2vz-5a4a1e33-d503-506c-8c74-1e9c99d404ee,t2vz,2.1036,5,11,512,512
+mv_cnn,0.9,gvb,0,t2vz-35d46bf2-8dfa-51a3-bed1-67ec44fc7d90,t2vz,4.112,5,11,512,512

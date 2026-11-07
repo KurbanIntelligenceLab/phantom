@@ -1,0 +1,8 @@
+# Regenerable outputs and local scratch
+logs/
+paper/build/
+.conda-*/
+__pycache__/
+*.pyc
+.DS_Store
+*.part.*

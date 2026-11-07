@@ -1,0 +1,256 @@
+run	tasks	gpus	cpus	mem	time	format	command
+attack_clip_h264_1k	80	0	8	16G	12:00:00	csv	PIPE=clip_h264 FOLDS=0 CHUNK=5 WORKERS=8 ATTACKS=pgd_many bash experiments/pr_attack.sh
+attack_clip_lp_1k	80	0	8	16G	12:00:00	csv	PIPE=clip_lp FOLDS=0 CHUNK=5 WORKERS=8 ATTACKS=pgd_many bash experiments/pr_attack.sh
+attack_codec_mv_learned	153	1	6	24G	3:00:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=200 CHUNK=2 WORKERS=6 BUDGETS=1,2,4,8 ATTACKS=pgd_s1,apgd_s1,apgd_eot_s1,pgd_s2,apgd_s2,apgd_eot_s2 SURROGATE_N=20000 bash experiments/pr_attack.sh
+attack_codec_mv_neg	40	1	6	24G	4:00:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=100 CHUNK=5 WORKERS=6 BUDGETS=1,2,4,8 ATTACKS=pgd_neg_s3 bash experiments/pr_attack.sh
+attack_codec_mv_rand_many	62	0	6	16G	5:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=6 BUDGETS=1 ATTACKS=pgd_rand_many bash experiments/pr_attack.sh
+attack_flow_ts_1k	100	1	4	32G	12:00:00	csv	PIPE=flow_ts FOLDS=0 CHUNK=4 WORKERS=4 ATTACKS=pgd_many bash experiments/pr_attack.sh
+attack_flow_ts_dose	20	1	4	32G	0:45:00	csv	PIPE=flow_ts DATASETS=gvb FOLDS=0 N_CLIPS=200 CHUNK=10 WORKERS=4 BUDGETS=1 ATTACKS=pgd_mix0,pgd_mix3,pgd_mix7,pgd_mix12,pgd_mix20 bash experiments/pr_attack.sh
+attack_mv_cnn_dose	100	1	6	24G	1:00:00	csv	PIPE=mv_cnn DATASETS=aigvd FOLDS=0 N_CLIPS=200 CHUNK=2 WORKERS=6 BUDGETS=1 ATTACKS=pgd_mix0_s3cal,pgd_mix10_s3cal,pgd_mix20_s3cal,pgd_mix30_s3cal,pgd_mix40_s3cal bash experiments/pr_attack.sh
+attack_mv_mobile	200	1	6	24G	6:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=100 CHUNK=1 WORKERS=6 BUDGETS=1,8 ATTACKS=pgd_s3,apgd_s3,pgd_s3cal,apgd_s3cal,pgd_flow,apgd_flow,pgd_rand,square,simba,nes bash experiments/pr_attack.sh
+attack_mv_mobile_many	200	1	6	24G	8:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=100 CHUNK=1 WORKERS=6 BUDGETS=1,8 ATTACKS=pgd_s3cal_many,pgd_rand_many,random_iid,hsja bash experiments/pr_attack.sh
+attack_restrav_1k	80	0	8	16G	12:00:00	csv	PIPE=restrav FOLDS=0 CHUNK=5 WORKERS=8 ATTACKS=pgd_many bash experiments/pr_attack.sh
+attack_stream_mv_folds	80	1	6	24G	6:00:00	csv	PIPE=stream_mv FOLDS=1,2,3,4 N_CLIPS=50 CHUNK=5 WORKERS=6 BUDGETS=1 ATTACKS=pgd_sflow,apgd_sflow,pgd_rand,square,simba bash experiments/pr_attack.sh
+attack_stream_mv_ladder	40	1	6	24G	12:00:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=5 WORKERS=6 ATTACKS=pgd_sbm,apgd_sbm,pgd_sbm_many,pgd_neg_sbm,nes_patch,oracle_iter bash experiments/pr_attack.sh
+attack_stream_mv_nes_budget	200	1	6	24G	1:30:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=nes_5k,nes_10k bash experiments/pr_attack.sh
+attack_stream_mv_sscore	40	1	6	24G	12:00:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=5 WORKERS=6 ATTACKS=pgd_sscore,apgd_sscore,pgd_sscore_many bash experiments/pr_attack.sh
+binarization_mv_mobile	10	1	6	24G	1:30:00	csv	PIPE=mv_mobile N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+binarization_stream	10	1	6	24G	1:30:00	csv	PIPE=stream N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+binarization_stream_mv	10	1	6	24G	1:00:00	csv	PIPE=stream_mv PROXY=sflow N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+checklog_codec_mv	100	1	6	24G	1:30:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1 CHECK_LOG=1 ATTACKS=pgd_s3,pgd_rand bash experiments/pr_attack.sh
+checklog_mv_cnn	100	1	6	24G	1:30:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1 CHECK_LOG=1 ATTACKS=pgd_sscore,pgd_s3cal,pgd_rand bash experiments/pr_attack.sh
+checklog_stream_mv	100	1	6	24G	1:30:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1 CHECK_LOG=1 ATTACKS=pgd_sflow,pgd_rand,apgd_sflow bash experiments/pr_attack.sh
+pr_accum_codec_mv	40	0	6	10G	5:00:00	csv	PIPE=codec_mv N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_accum.sh
+pr_accum_mv_cnn	40	0	6	10G	5:00:00	csv	PIPE=mv_cnn N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_accum.sh
+pr_accum_stream_mv	40	0	6	12G	5:00:00	csv	PIPE=stream_mv N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_accum.sh
+pr_advtrain_codec_mv	10	0	8	16G	16:00:00	json	PIPE=codec_mv N_ADV=300 EPS=2 Q=300 bash experiments/pr_advtrain.sh
+pr_attack_clip_h264	80	0	8	16G	12:00:00	csv	PIPE=clip_h264 FOLDS=0 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_clip_lp	80	0	8	16G	12:00:00	csv	PIPE=clip_lp FOLDS=0 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_clip_lp_final	16	0	8	16G	3:00:00	csv	PIPE=clip_lp FOLDS=0 N_CLIPS=40 CHUNK=5 WORKERS=8 ATTACKS=pgd_final bash experiments/pr_attack.sh
+pr_attack_clip_lp_rand	16	0	8	16G	3:00:00	csv	PIPE=clip_lp FOLDS=0 N_CLIPS=40 CHUNK=5 WORKERS=8 ATTACKS=pgd_rand bash experiments/pr_attack.sh
+pr_attack_codec_mv	80	0	8	16G	12:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_codec_mv_adv	40	1	6	24G	12:00:00	csv	PIPE=codec_mv READOUTS=pr_readouts_codec_mv_adv FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=5 WORKERS=6 ATTACKS=square,simba,nes,pgd_s3,apgd_s3 bash experiments/pr_attack.sh
+pr_attack_codec_mv_f14	320	0	8	16G	12:00:00	csv	PIPE=codec_mv FOLDS=1,2,3,4 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_codec_mv_final	62	1	6	24G	6:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3_final bash experiments/pr_attack.sh
+pr_attack_codec_mv_fo	62	1	6	24G	12:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3 bash experiments/pr_attack.sh
+pr_attack_codec_mv_fo_f14	320	1	6	24G	12:00:00	csv	PIPE=codec_mv FOLDS=1,2,3,4 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3 bash experiments/pr_attack.sh
+pr_attack_codec_mv_fo_strict	40	1	6	24G	12:00:00	csv	PIPE=codec_mv OPERATING_POINT=strict FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3 bash experiments/pr_attack.sh
+pr_attack_codec_mv_iid	62	0	6	24G	8:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=random_iid bash experiments/pr_attack.sh
+pr_attack_codec_mv_many	62	1	6	24G	12:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3_many bash experiments/pr_attack.sh
+pr_attack_codec_mv_rand	62	0	2	8G	3:00:00	csv	PIPE=codec_mv FOLDS=0 CHUNK=5 WORKERS=2 ATTACKS=pgd_rand bash experiments/pr_attack.sh
+pr_attack_codec_mv_rand_f14	64	0	2	8G	3:00:00	csv	PIPE=codec_mv FOLDS=1,2,3,4 N_CLIPS=40 CHUNK=5 WORKERS=2 ATTACKS=pgd_rand bash experiments/pr_attack.sh
+pr_attack_codec_mv_strict	40	0	8	16G	12:00:00	csv	PIPE=codec_mv OPERATING_POINT=strict FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_codec_mv_x12	40	0	8	24G	12:00:00	csv	PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=5 WORKERS=8 ATTACKS=square_prior_s3 bash experiments/pr_attack.sh
+pr_attack_codec_mv_x7	80	1	6	24G	12:00:00	csv	PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=40 CHUNK=5 WORKERS=6 ATTACKS=pgd_s1,apgd_s1,apgd_eot_s1,pgd_s2,apgd_s2,apgd_eot_s2 SURROGATE_N=20000 bash experiments/pr_attack.sh
+pr_attack_codec_mv_x7eot	50	1	6	24G	12:00:00	csv	PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=10 CHUNK=2 WORKERS=6 ATTACKS=apgd_eot_s3 bash experiments/pr_attack.sh
+pr_attack_flow_ts	100	1	4	32G	12:00:00	csv	PIPE=flow_ts FOLDS=0 CHUNK=4 WORKERS=4 bash experiments/pr_attack.sh
+pr_attack_flow_ts_f14	400	1	4	32G	12:00:00	csv	PIPE=flow_ts FOLDS=1,2,3,4 CHUNK=4 WORKERS=4 bash experiments/pr_attack.sh
+pr_attack_fusion_lr	80	1	6	24G	12:00:00	csv	PIPE=fusion_lr FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_fusion_lr_f14	320	1	6	24G	12:00:00	csv	PIPE=fusion_lr FOLDS=1,2,3,4 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_fusion_or	80	1	6	24G	12:00:00	csv	PIPE=fusion_or FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_mv_cnn	80	1	6	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3,apgd_s3,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_mv_cnn_dirctl	40	1	6	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=100 CHUNK=5 WORKERS=6 BUDGETS=1,2,4,8 ATTACKS=pgd_neg_s3cal,pgd_blockrand_s3cal,pgd_neg_flow bash experiments/pr_attack.sh
+pr_attack_mv_cnn_flow	80	1	6	32G	18:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_flow,pgd_flow_many bash experiments/pr_attack.sh
+pr_attack_mv_cnn_iid	80	0	6	24G	8:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=random_iid bash experiments/pr_attack.sh
+pr_attack_mv_cnn_many	80	1	6	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3_many bash experiments/pr_attack.sh
+pr_attack_mv_cnn_neg	80	1	6	24G	8:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_neg_s3 bash experiments/pr_attack.sh
+pr_attack_mv_cnn_rand	80	0	2	8G	3:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=2 ATTACKS=pgd_rand bash experiments/pr_attack.sh
+pr_attack_mv_cnn_rndctl	100	0	6	16G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1,4 ATTACKS=pgd_rand_many,smooth_iid bash experiments/pr_attack.sh
+pr_attack_mv_cnn_s3cal	80	1	6	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_s3cal,apgd_s3cal,pgd_s3cal_many bash experiments/pr_attack.sh
+pr_attack_mv_cnn_sscore	80	0	8	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=5 WORKERS=8 ATTACKS=pgd_sscore,apgd_sscore,pgd_sscore_many bash experiments/pr_attack.sh
+pr_attack_restrav	80	0	8	16G	12:00:00	csv	PIPE=restrav FOLDS=0 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_restrav_f14	320	0	8	16G	12:00:00	csv	PIPE=restrav FOLDS=1,2,3,4 CHUNK=5 WORKERS=8 bash experiments/pr_attack.sh
+pr_attack_stream	80	1	6	24G	12:00:00	csv	PIPE=stream FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd,apgd,pgd_many,pgd_rand,random_iid,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_stream_mv	80	1	6	24G	12:00:00	csv	PIPE=stream_mv FOLDS=0 CHUNK=5 WORKERS=6 ATTACKS=pgd_sflow,apgd_sflow,pgd_sflow_many,pgd_neg_sflow,pgd_rand,random_iid,square,simba,nes,hsja bash experiments/pr_attack.sh
+pr_attack_stream_mv_ctl	100	0	6	16G	12:00:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1,4 ATTACKS=pgd_rand_many,smooth_iid bash experiments/pr_attack.sh
+pr_binarization_clip_h264	10	0	8	24G	8:00:00	csv	PIPE=clip_h264 N_CLIPS=4 CHUNK=4 WORKERS=8 bash experiments/pr_binarization.sh
+pr_binarization_clip_lp	10	0	8	24G	8:00:00	csv	PIPE=clip_lp N_CLIPS=4 CHUNK=4 WORKERS=8 bash experiments/pr_binarization.sh
+pr_binarization_codec_mv	10	1	6	24G	8:00:00	csv	PIPE=codec_mv N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+pr_binarization_flow_ts	10	1	6	24G	8:00:00	csv	PIPE=flow_ts N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+pr_binarization_fusion_lr	10	1	6	24G	8:00:00	csv	PIPE=fusion_lr N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+pr_binarization_fusion_or	10	1	6	24G	8:00:00	csv	PIPE=fusion_or N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+pr_binarization_mv_cnn	10	1	6	24G	8:00:00	csv	PIPE=mv_cnn N_CLIPS=4 CHUNK=4 WORKERS=6 bash experiments/pr_binarization.sh
+pr_binarization_restrav	10	0	8	24G	8:00:00	csv	PIPE=restrav N_CLIPS=4 CHUNK=4 WORKERS=8 bash experiments/pr_binarization.sh
+pr_cache	30	0	4	24G	3:00:00	csv	NSHARDS=30 bash experiments/pr_cache.sh
+pr_dispersion_clip_h264	20	0	8	16G	6:00:00	csv	PIPE=clip_h264 N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_clip_h264_f14	20	0	8	24G	6:00:00	csv	PIPE=clip_h264 FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_clip_lp	20	0	8	16G	6:00:00	csv	PIPE=clip_lp N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_clip_lp_f14	20	0	8	24G	6:00:00	csv	PIPE=clip_lp FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_codec_mv	20	0	8	8G	2:00:00	csv	PIPE=codec_mv N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_codec_mv_adv	20	0	8	8G	2:00:00	csv	PIPE=codec_mv READOUTS=pr_readouts_codec_mv_adv FOLDS=0,1,2,3,4 N_CLIPS=20 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_codec_mv_f14	20	0	8	24G	6:00:00	csv	PIPE=codec_mv FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_flow_ts	20	1	4	24G	6:00:00	csv	PIPE=flow_ts N_CLIPS=100 K=128 CHUNK=10 WORKERS=4 bash experiments/pr_dispersion.sh
+pr_dispersion_flow_ts_f14	20	1	4	32G	6:00:00	csv	PIPE=flow_ts FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=4 bash experiments/pr_dispersion.sh
+pr_dispersion_fusion_lr	20	0	8	16G	6:00:00	csv	PIPE=fusion_lr N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_fusion_lr_f14	20	0	8	24G	6:00:00	csv	PIPE=fusion_lr FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_fusion_or	20	0	8	24G	6:00:00	csv	PIPE=fusion_or N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_fusion_or_f14	20	0	8	24G	6:00:00	csv	PIPE=fusion_or FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_mv_cnn	20	0	8	16G	6:00:00	csv	PIPE=mv_cnn N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_mv_cnn_f14	20	0	8	24G	6:00:00	csv	PIPE=mv_cnn FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_mv_mobile	40	0	8	16G	3:00:00	csv	PIPE=mv_mobile N_CLIPS=200 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_restrav	20	0	8	16G	6:00:00	csv	PIPE=restrav N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_restrav_f14	20	0	8	24G	6:00:00	csv	PIPE=restrav FOLDS=1,2,3,4 N_CLIPS=25 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_stream	20	0	8	24G	8:00:00	csv	PIPE=stream N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_stream_mv	20	0	8	24G	8:00:00	csv	PIPE=stream_mv N_CLIPS=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_dispersion_stream_mv_b	20	0	8	24G	5:00:00	csv	PIPE=stream_mv N_CLIPS=100 CLIP_OFFSET=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+pr_drift_clip_h264	12	0	8	24G	6:00:00	csv	PIPE=clip_h264 FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_clip_lp	12	0	8	24G	6:00:00	csv	PIPE=clip_lp FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_codec_mv	12	0	8	24G	6:00:00	csv	PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_flow_ts	12	1	4	32G	6:00:00	csv	PIPE=flow_ts FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=4 bash experiments/pr_drift.sh
+pr_drift_fusion_lr	12	0	8	24G	6:00:00	csv	PIPE=fusion_lr FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_fusion_or	12	0	8	24G	6:00:00	csv	PIPE=fusion_or FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_mv_cnn	12	0	8	24G	6:00:00	csv	PIPE=mv_cnn FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_drift_restrav	12	0	8	24G	6:00:00	csv	PIPE=restrav FOLDS=0,1,2,3,4 N_CLIPS=20 CHUNK=50 WORKERS=8 bash experiments/pr_drift.sh
+pr_feat_clip_h264	30	0	8	8G	2:00:00	csv	PIPE=clip_h264 NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_clip_lp	30	0	8	8G	2:00:00	csv	PIPE=clip_lp NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_codec_mv	30	0	4	6G	1:30:00	csv	PIPE=codec_mv NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_flow_ts	10	1	6	16G	2:00:00	csv	PIPE=flow_ts NSHARDS=10 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_jpeg_dct	30	0	4	8G	2:00:00	csv	PIPE=jpeg_dct NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_mv_mobile	10	1	6	32G	2:00:00	csv	EPOCHS=8 bash experiments/mvmobile_train.sh
+pr_feat_restrav	30	0	8	8G	2:00:00	csv	PIPE=restrav NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+pr_feat_stream	10	1	8	64G	8:00:00	csv	MODEL=stream bash experiments/pr_stream_train.sh
+pr_feat_stream_mv	10	1	8	32G	6:00:00	csv	MODEL=stream_mv bash experiments/pr_stream_train.sh
+pr_footprint	10	0	6	12G	3:00:00	csv	PIPE=mv_cnn N_CLIPS=25 CHUNK=5 WORKERS=6 bash experiments/pr_footprint.sh
+pr_footprint_mpeg4	10	0	6	8G	1:00:00	csv	PIPE=stream_mv CODEC=mpeg4 N_CLIPS=25 CHUNK=5 WORKERS=6 bash experiments/pr_footprint.sh
+pr_harden_canon	20	1	8	24G	16:00:00	csv	MODE=canon PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=4 CHUNK=2 K=4 Q=300 CALIB_N=300 bash experiments/pr_harden.sh
+pr_harden_platform	20	0	8	16G	12:00:00	csv	MODE=platform PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=4 CHUNK=2 K=4 Q=300 bash experiments/pr_harden.sh
+pr_landscape	15	0	8	16G	2:00:00	csv	GRID=41 EPS=2 WORKERS=8 bash experiments/pr_landscape.sh
+pr_oracle_clip_h264	30	1	8	24G	3:00:00	csv	PIPE=clip_h264 N_CLIPS=15 CHUNK=1 WORKERS=8 EPS_LEVELS=1,4 bash experiments/pr_oracle.sh
+pr_oracle_codec_mv	40	0	6	12G	4:00:00	csv	PIPE=codec_mv N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_oracle.sh
+pr_oracle_flow_ts	30	1	4	32G	3:00:00	csv	PIPE=flow_ts N_CLIPS=15 CHUNK=1 WORKERS=4 EPS_LEVELS=1,4 bash experiments/pr_oracle.sh
+pr_oracle_mv_cnn	40	0	6	12G	4:00:00	csv	PIPE=mv_cnn N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_oracle.sh
+pr_oracle_stream_mv	40	0	6	12G	4:00:00	csv	PIPE=stream_mv N_CLIPS=100 CHUNK=5 WORKERS=5 bash experiments/pr_oracle.sh
+pr_proxy_check	1	1	4	16G	2:00:00	csv	N_CLIPS=20 bash experiments/pr_proxy_check.sh
+pr_radius	40	0	4	8G	6:00:00	csv	N_CLIPS=20 CHUNK=5 bash experiments/pr_radius.sh
+pr_readouts_clip_h264	1	0	2	8G	0:30:00	json	PIPE=clip_h264 bash experiments/pr_readouts.sh
+pr_readouts_clip_lp	1	0	2	8G	0:30:00	json	PIPE=clip_lp bash experiments/pr_readouts.sh
+pr_readouts_codec_mv	1	0	2	8G	0:30:00	json	PIPE=codec_mv bash experiments/pr_readouts.sh
+pr_readouts_codec_mv_adv	1	0	2	4G	0:20:00	json	PIPE=codec_mv bash experiments/pr_advtrain_assemble.sh
+pr_readouts_flow_ts	1	0	2	8G	0:30:00	json	PIPE=flow_ts bash experiments/pr_readouts.sh
+pr_readouts_fusion_lr	1	0	2	8G	0:30:00	json	PIPE=fusion_lr bash experiments/pr_readouts.sh
+pr_readouts_fusion_or	1	0	2	8G	0:30:00	json	PIPE=fusion_or bash experiments/pr_readouts.sh
+pr_readouts_mv_cnn	1	0	2	8G	0:30:00	json	PIPE=mv_cnn bash experiments/pr_readouts.sh
+pr_readouts_mv_mobile	1	0	2	8G	0:30:00	json	PIPE=mv_mobile bash experiments/pr_readouts.sh
+pr_readouts_restrav	1	0	2	8G	0:30:00	json	PIPE=restrav bash experiments/pr_readouts.sh
+pr_readouts_stream	1	0	2	8G	0:30:00	json	PIPE=stream bash experiments/pr_readouts.sh
+pr_readouts_stream_mv	1	0	2	8G	0:30:00	json	PIPE=stream_mv bash experiments/pr_readouts.sh
+pr_render	13	0	8	16G	2:00:00	csv	bash experiments/pr_render.sh
+pr_slope_clip_h264	20	0	8	24G	8:00:00	csv	PIPE=clip_h264 FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_clip_lp	20	0	8	24G	8:00:00	csv	PIPE=clip_lp FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_codec_mv	20	0	8	24G	8:00:00	csv	PIPE=codec_mv FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_codec_mv_s1	20	0	8	24G	8:00:00	csv	PIPE=codec_mv PROXY=s1 FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_codec_mv_s2	20	0	8	24G	8:00:00	csv	PIPE=codec_mv PROXY=s2 FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_codec_mv_s3_x6	40	0	8	16G	8:00:00	csv	PIPE=codec_mv PROXY=s3 FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_flow_ts	20	1	4	32G	8:00:00	csv	PIPE=flow_ts FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+pr_slope_fusion_lr	20	0	8	24G	8:00:00	csv	PIPE=fusion_lr FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_fusion_or	20	0	8	24G	8:00:00	csv	PIPE=fusion_or FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn	20	0	8	24G	8:00:00	csv	PIPE=mv_cnn FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_flow	20	1	8	32G	8:00:00	csv	PIPE=mv_cnn PROXY=flow FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_flow_sym	20	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=flow FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_flow_x6	40	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=flow FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_s3_x6	40	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=s3 FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_s3cal	20	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=s3cal FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_s3cal_sym	20	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=s3cal FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_s3cal_x6	40	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=s3cal FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_mv_cnn_sscore_x6	40	0	8	16G	8:00:00	csv	PIPE=mv_cnn PROXY=sscore FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_restrav	20	0	8	24G	8:00:00	csv	PIPE=restrav FOLDS=0,1,2,3,4 N_CLIPS=10 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_stream	8	0	8	24G	4:00:00	csv	PIPE=stream FOLDS=0 N_CLIPS=20 STEPS=1,4 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_slope_stream_mv_sym	40	0	8	16G	8:00:00	csv	PIPE=stream_mv PROXY=sflow FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+pr_sscore_data	60	0	6	16G	3:00:00	csv	CLIPS_PER_DS=600 N_TASKS=60 WORKERS=6 bash experiments/pr_sscore_data.sh
+pr_sscore_train	2	0	32	48G	20:00:00	csv	EPOCHS=15 LAMBDA=5 bash experiments/pr_sscore_train.sh
+pr_stream_rep	120	0	4	8G	1:30:00	csv	bash experiments/pr_stream_rep.sh
+pr_surrogate_s1	10	1	8	64G	16:00:00	csv	KIND=s1 SIZES=1000,5000,20000 bash experiments/pr_surrogate_train.sh
+pr_surrogate_s2	10	1	8	64G	16:00:00	csv	KIND=s2 SIZES=1000,5000,20000 bash experiments/pr_surrogate_train.sh
+pr_thumbs	1	0	2	8G	0:30:00	csv	bash experiments/pr_thumbs.sh
+pr_tileprobe_clip_h264	10	0	6	16G	6:00:00	csv	PIPE=clip_h264 CHUNK=2 WORKERS=6 bash experiments/pr_tileprobe.sh
+pr_tileprobe_codec_mv	36	0	6	12G	4:00:00	csv	PIPE=codec_mv CHUNK=2 WORKERS=6 bash experiments/pr_tileprobe.sh
+pr_tileprobe_flow_ts	10	1	6	24G	6:00:00	csv	PIPE=flow_ts CHUNK=2 WORKERS=6 bash experiments/pr_tileprobe.sh
+pr_tileprobe_mv_cnn	63	0	6	12G	4:00:00	csv	PIPE=mv_cnn CHUNK=2 WORKERS=6 bash experiments/pr_tileprobe.sh
+dispersion_flow_ts_dose	10	1	4	24G	3:00:00	csv	PIPE=flow_ts DATASETS=gvb N_CLIPS=100 CLIP_OFFSET=100 K=128 CHUNK=10 WORKERS=4 bash experiments/pr_dispersion.sh
+dispersion_mv_cnn_dose	10	0	8	16G	3:00:00	csv	PIPE=mv_cnn DATASETS=aigvd N_CLIPS=100 CLIP_OFFSET=100 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+landscape_banner_pick	2	0	8	24G	1:00:00	csv	CLIP=vc-28c788ae-3d5d-53ae-9a79-8fe39ea71527 PIPES_EXPLICIT=stream,stream_mv GRID=41 EPS=2 WORKERS=8 bash experiments/pr_landscape.sh
+landscape_swap	1	0	8	16G	2:00:00	csv	LS_TASK=6 SKIP_CLIPS=t2vz-30a5d6b5-c94f-55e6-9e4f-fd9a0a5f16ec GRID=41 EPS=2 WORKERS=8 bash experiments/pr_landscape.sh
+mv_fields	150	0	4	8G	1:00:00	csv	CHUNK=200 WORKERS=4 bash experiments/mv_fields.sh
+ph_attack_clip_lp_poor	40	1	4	32G	1:30:00	csv	PIPE=clip_lp DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=200 CHUNK=10 WORKERS=4 BUDGETS=1 ATTACKS=pgd_mix0p2,pgd_mix0p5,pgd_mix1 bash experiments/pr_attack.sh
+ph_attack_codec_mv_bpda	50	1	6	24G	4:00:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=100 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_s3,apgd_st_s3 bash experiments/pr_attack.sh
+ph_attack_codec_mv_bpda_b	50	1	6	24G	2:00:00	csv	PIPE=codec_mv FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_s3,apgd_st_s3 bash experiments/pr_attack.sh
+ph_attack_codec_mv_rays	50	1	6	24G	3:00:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=50 CHUNK=2 WORKERS=6 ATTACKS=rays_5k bash experiments/pr_attack.sh
+ph_attack_codec_mv_search10k	400	1	6	8G	4:30:00	csv	PIPE=codec_mv FOLDS=0 N_CLIPS=200 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=square_10k bash experiments/pr_attack.sh
+ph_attack_flow_ts_poor	27	1	4	32G	1:30:00	csv	PIPE=flow_ts DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=200 CHUNK=10 WORKERS=4 BUDGETS=1 ATTACKS=pgd_mix0p2,pgd_mix0p5,pgd_mix1 bash experiments/pr_attack.sh
+ph_attack_jpeg_dct	80	0	6	32G	12:00:00	csv	READOUTS=ph_readouts_jpeg_dct PIPE=jpeg_dct FOLDS=0 N_CLIPS=200 CHUNK=5 WORKERS=6 ATTACKS=pgd_djpeg,apgd_djpeg,pgd_djpeg_many,pgd_neg_djpeg,pgd_rand,pgd_rand_many,random_iid,square,simba,nes,hsja bash experiments/pr_attack.sh
+ph_attack_mv_cnn_apgd_flow	100	1	6	24G	4:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=4 WORKERS=6 ATTACKS=apgd_flow bash experiments/pr_attack.sh
+ph_attack_mv_cnn_apgd_flow_b148	100	1	6	24G	3:00:00	csv	PIPE=mv_cnn FOLDS=0 CHUNK=4 WORKERS=6 BUDGETS=1,4,8 ATTACKS=apgd_flow bash experiments/pr_attack.sh
+ph_attack_mv_cnn_bpda	50	1	6	24G	4:00:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=100 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_s3cal,apgd_st_s3cal bash experiments/pr_attack.sh
+ph_attack_mv_cnn_bpda_b	50	1	6	24G	2:00:00	csv	PIPE=mv_cnn FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_s3cal,apgd_st_s3cal bash experiments/pr_attack.sh
+ph_attack_mv_cnn_ctl_uniform	100	1	6	24G	12:00:00	csv	PIPE=mv_cnn FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=2 WORKERS=6 BUDGETS=1,4 ATTACKS=pgd_rand_many,smooth_iid bash experiments/pr_attack.sh
+ph_attack_mv_cnn_rays	50	1	6	24G	3:00:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=50 CHUNK=2 WORKERS=6 ATTACKS=rays_5k bash experiments/pr_attack.sh
+ph_attack_mv_cnn_replica	100	1	6	24G	8:00:00	csv	PIPE=mv_cnn MODEL_TAG=_r1 READOUTS=ph_readouts_mv_cnn_replica FAMILY_SUFFIX=@replica FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1,8 ATTACKS=square,simba bash experiments/pr_attack.sh
+ph_attack_mv_cnn_search10k	400	1	6	8G	4:30:00	csv	PIPE=mv_cnn FOLDS=0 N_CLIPS=200 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=square_10k bash experiments/pr_attack.sh
+ph_attack_mv_mobile_b	200	1	6	24G	8:00:00	csv	PIPE=mv_mobile FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=1 WORKERS=6 BUDGETS=1,8 ATTACKS=pgd_s3,apgd_s3,pgd_s3cal,apgd_s3cal,pgd_flow,apgd_flow,pgd_rand,square,simba,nes bash experiments/pr_attack.sh
+ph_attack_mv_mobile_bpda	50	1	6	24G	4:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=100 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_s3cal,apgd_st_s3cal bash experiments/pr_attack.sh
+ph_attack_mv_mobile_many_b	200	1	6	24G	8:00:00	csv	PIPE=mv_mobile FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=1 WORKERS=6 BUDGETS=1,8 ATTACKS=pgd_s3cal_many,pgd_rand_many,random_iid,hsja bash experiments/pr_attack.sh
+ph_attack_mv_mobile_rays	50	1	6	24G	3:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=50 CHUNK=2 WORKERS=6 ATTACKS=rays_5k bash experiments/pr_attack.sh
+ph_attack_mv_mobile_replica	100	1	6	24G	8:00:00	csv	PIPE=mv_mobile MODEL_TAG=_r1 READOUTS=ph_readouts_mv_mobile_replica FAMILY_SUFFIX=@replica FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1,8 ATTACKS=square,simba bash experiments/pr_attack.sh
+ph_attack_mv_mobile_search10k	200	1	6	24G	6:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=100 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=square_10k bash experiments/pr_attack.sh
+ph_attack_mv_mobile_simba10k	200	1	6	24G	6:00:00	csv	PIPE=mv_mobile FOLDS=0 N_CLIPS=100 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=simba_10k bash experiments/pr_attack.sh
+ph_attack_stream_mv_bpda	50	1	6	24G	4:00:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=100 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_sflow,apgd_st_sflow bash experiments/pr_attack.sh
+ph_attack_stream_mv_bpda_b	50	1	6	24G	2:00:00	csv	PIPE=stream_mv FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=4 WORKERS=6 BUDGETS=1 ATTACKS=pgd_st_sflow,apgd_st_sflow bash experiments/pr_attack.sh
+ph_attack_stream_mv_ctl_uniform	100	1	6	24G	8:00:00	csv	PIPE=stream_mv FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=2 WORKERS=6 BUDGETS=1,4 ATTACKS=pgd_rand_many,smooth_iid bash experiments/pr_attack.sh
+ph_attack_stream_mv_folds_full	200	1	6	24G	8:00:00	csv	PIPE=stream_mv FOLDS=1,2,3,4 N_CLIPS=50 CHUNK=2 WORKERS=6 BUDGETS=1 ATTACKS=pgd_sbm,apgd_sbm,pgd_sbm_many,pgd_sflow_many,random_iid,nes,hsja bash experiments/pr_attack.sh
+ph_attack_stream_mv_rays	50	1	6	24G	3:00:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=50 CHUNK=2 WORKERS=6 ATTACKS=rays_5k bash experiments/pr_attack.sh
+ph_attack_stream_mv_replica	100	1	6	24G	8:00:00	csv	PIPE=stream_mv MODEL_TAG=_r1 READOUTS=ph_readouts_stream_mv_replica FAMILY_SUFFIX=@replica FOLDS=0 N_CLIPS=100 CHUNK=2 WORKERS=6 BUDGETS=1,8 ATTACKS=square,simba bash experiments/pr_attack.sh
+ph_attack_stream_mv_search10k	400	1	6	8G	4:30:00	csv	PIPE=stream_mv FOLDS=0 N_CLIPS=200 CHUNK=1 WORKERS=6 BUDGETS=1 ATTACKS=square_10k bash experiments/pr_attack.sh
+ph_attack_stream_mv_uniform	100	1	6	24G	8:00:00	csv	PIPE=stream_mv FOLDS=0 CLIP_START=100 N_CLIPS=200 CHUNK=2 WORKERS=6 ATTACKS=pgd_sbm,apgd_sbm,pgd_sbm_many,pgd_sscore,apgd_sscore,pgd_sscore_many bash experiments/pr_attack.sh
+ph_dispersion_jpeg_dct	40	0	8	12G	2:00:00	csv	READOUTS=ph_readouts_jpeg_dct PIPE=jpeg_dct N_CLIPS=200 K=128 CHUNK=10 WORKERS=8 bash experiments/pr_dispersion.sh
+ph_feat_jpeg_dct	30	0	4	8G	3:00:00	csv	PIPE=jpeg_dct NSHARDS=30 WORKERS=4 bash experiments/pr_features.sh
+ph_readouts_jpeg_dct	1	0	4	8G	0:30:00	json	FEAT_JOBS=pr_feat_jpeg_dct,ph_feat_jpeg_dct PIPE=jpeg_dct bash experiments/pr_readouts.sh
+ph_readouts_mv_cnn_replica	1	0	4	8G	0:30:00	json	PIPE=mv_cnn FEAT_JOB=ph_train_mv_cnn_replica bash experiments/replica_readouts.sh
+ph_readouts_mv_mobile_replica	1	0	4	8G	0:30:00	json	PIPE=mv_mobile FEAT_JOB=ph_train_mv_mobile_replica bash experiments/replica_readouts.sh
+ph_readouts_stream_mv_replica	1	0	4	8G	0:30:00	json	PIPE=stream_mv FEAT_JOB=ph_train_stream_mv_replica bash experiments/replica_readouts.sh
+ph_settings_choice_codec_mv	77	0	4	12G	4:00:00	csv	MODE=choice PIPE=codec_mv N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+ph_settings_choice_mv_cnn	100	0	4	12G	4:00:00	csv	MODE=choice PIPE=mv_cnn N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+ph_settings_transfer_mv_mobile	100	0	4	12G	2:00:00	csv	MODE=transfer PIPE=mv_mobile FAMILIES=square,simba N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+ph_settings_transfer_stream_mv	100	0	4	12G	4:00:00	csv	MODE=transfer PIPE=stream_mv FAMILIES=square,simba N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+ph_slope_clip_lp_mix0p2	20	1	4	32G	1:00:00	csv	PIPE=clip_lp PROXY=exact MIX=0.002 DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=10 WORKERS=4 bash experiments/pr_slope.sh
+ph_slope_clip_lp_mix0p5	20	1	4	32G	1:00:00	csv	PIPE=clip_lp PROXY=exact MIX=0.005 DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=10 WORKERS=4 bash experiments/pr_slope.sh
+ph_slope_flow_ts_mix0p2	17	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.002 DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=10 WORKERS=4 bash experiments/pr_slope.sh
+ph_slope_flow_ts_mix0p5	17	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.005 DATASETS=gvb,aigvd FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=10 WORKERS=4 bash experiments/pr_slope.sh
+ph_slope_jpeg_dct_djpeg	40	0	8	32G	3:00:00	csv	READOUTS=ph_readouts_jpeg_dct PIPE=jpeg_dct PROXY=djpeg FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+ph_train_mv_cnn_replica	1	1	6	32G	3:00:00	csv	MODEL_TAG=_r1 SEED_OFFSET=101 FOLDS=0 EPOCHS=30 bash experiments/pr_mvcnn.sh
+ph_train_mv_mobile_replica	10	1	6	32G	3:00:00	csv	MODEL_TAG=_r1 SEED_OFFSET=101 EPOCHS=8 bash experiments/mvmobile_train.sh
+ph_train_stream_mv_replica	10	1	8	32G	8:00:00	csv	MODEL=stream_mv MODEL_TAG=_r1 SEED_OFFSET=101 bash experiments/pr_stream_train.sh
+ph_transfer_mv_cnn_replica	50	0	4	12G	2:00:00	csv	MODE=transfer GRID=canonical PIPE=mv_cnn FAMILIES=square@replica,simba@replica N_CLIPS=100 CHUNK=4 bash experiments/encoder_settings.sh
+ph_transfer_mv_mobile_replica	50	0	4	12G	2:00:00	csv	MODE=transfer GRID=canonical PIPE=mv_mobile FAMILIES=square@replica,simba@replica N_CLIPS=100 CHUNK=4 bash experiments/encoder_settings.sh
+ph_transfer_stream_mv_replica	50	0	4	12G	2:00:00	csv	MODE=transfer GRID=canonical PIPE=stream_mv FAMILIES=square@replica,simba@replica N_CLIPS=100 CHUNK=4 bash experiments/encoder_settings.sh
+qual_examples	1	1	4	40G	2:00:00	csv	N=4 HOST=stream HOST_EPS=1 ANCHOR_EPS=2,8 bash experiments/qual_examples.sh
+render_banner_pick	1	0	8	24G	1:30:00	csv	TASK_ID=16 bash experiments/pr_render.sh
+settings_choice_codec_mv	77	0	4	12G	2:00:00	csv	MODE=choice PIPE=codec_mv N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+settings_choice_mv_cnn	100	0	4	12G	2:00:00	csv	MODE=choice PIPE=mv_cnn N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+settings_choice_mv_mobile	100	0	4	12G	2:00:00	csv	MODE=choice PIPE=mv_mobile N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+settings_choice_stream_mv	100	0	4	12G	2:00:00	csv	MODE=choice PIPE=stream_mv N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+settings_transfer_stream_mv	100	0	4	12G	2:00:00	csv	MODE=transfer PIPE=stream_mv FAMILIES=square,simba N_CLIPS=200 CHUNK=4 bash experiments/encoder_settings.sh
+slope_clip_h264_neg	40	0	8	24G	2:00:00	csv	PIPE=clip_h264 FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_clip_lp_neg	40	0	8	24G	2:00:00	csv	PIPE=clip_lp FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_codec_mv_s1	40	0	8	16G	2:00:00	csv	PIPE=codec_mv PROXY=s1 FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_codec_mv_s2	40	0	8	16G	2:00:00	csv	PIPE=codec_mv PROXY=s2 FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_flow_ts_mix12	40	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.12 DATASETS=gvb FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+slope_flow_ts_mix20	40	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.20 DATASETS=gvb FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+slope_flow_ts_mix3	40	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.03 DATASETS=gvb FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+slope_flow_ts_mix7	40	1	4	32G	1:00:00	csv	PIPE=flow_ts PROXY=exact MIX=0.07 DATASETS=gvb FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+slope_flow_ts_neg	34	1	4	32G	1:30:00	csv	PIPE=flow_ts FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=4 bash experiments/pr_slope.sh
+slope_mv_cnn_mix10	40	0	8	16G	3:00:00	csv	PIPE=mv_cnn PROXY=s3cal MIX=0.10 DATASETS=aigvd FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_mv_cnn_mix20	40	0	8	16G	3:00:00	csv	PIPE=mv_cnn PROXY=s3cal MIX=0.20 DATASETS=aigvd FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_mv_cnn_mix30	40	0	8	16G	3:00:00	csv	PIPE=mv_cnn PROXY=s3cal MIX=0.30 DATASETS=aigvd FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_mv_cnn_mix40	40	0	8	16G	3:00:00	csv	PIPE=mv_cnn PROXY=s3cal MIX=0.40 DATASETS=aigvd FOLDS=0 N_CLIPS=200 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_mv_mobile_flow	40	1	6	24G	3:00:00	csv	PIPE=mv_mobile PROXY=flow FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=6 bash experiments/pr_slope.sh
+slope_mv_mobile_s3	40	0	8	16G	3:00:00	csv	PIPE=mv_mobile PROXY=s3 FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_mv_mobile_s3cal	40	0	8	16G	3:00:00	csv	PIPE=mv_mobile PROXY=s3cal FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_restrav_neg	40	0	8	24G	2:00:00	csv	PIPE=restrav FOLDS=0 N_CLIPS=100 STEPS=1 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_stream_mv_sbm	40	0	8	16G	6:00:00	csv	PIPE=stream_mv PROXY=sbm FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+slope_stream_mv_sscore	40	1	8	16G	4:00:00	csv	PIPE=stream_mv PROXY=sscore FOLDS=0 N_CLIPS=100 STEPS=1,2 K=32 CHUNK=5 WORKERS=8 bash experiments/pr_slope.sh
+sscore_data_stream_mv	60	0	6	16G	3:00:00	csv	PIPE=stream_mv CLIPS_PER_DS=600 N_TASKS=60 WORKERS=6 bash experiments/pr_sscore_data.sh
+sscore_train_stream_mv	2	1	8	48G	8:00:00	csv	PIPE=stream_mv DATA_JOB=sscore_data_stream_mv EPOCHS=15 LAMBDA=5 bash experiments/pr_sscore_train.sh
+stream_mv_field_banner	1	0	1	4G	0:15:00	csv	ROW=16 bash experiments/stream_mv_field.sh
+thumbs	1	0	2	8G	0:30:00	csv	SKIP_CLIPS=t2vz-30a5d6b5-c94f-55e6-9e4f-fd9a0a5f16ec bash experiments/pr_thumbs.sh
+transfer_codec_mv	77	0	4	8G	1:00:00	csv	PIPE=codec_mv FAMILIES=square,simba N_CLIPS=200 CHUNK=4 bash experiments/encoder_transfer.sh
+transfer_mv_cnn	100	0	4	8G	1:00:00	csv	PIPE=mv_cnn FAMILIES=square,simba N_CLIPS=200 CHUNK=4 bash experiments/encoder_transfer.sh

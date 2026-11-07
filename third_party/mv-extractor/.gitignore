@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+# extracted motion-vector arrays (outputs, not source)
+*.npy
+*.npz
+*.tmp
+.DS_Store

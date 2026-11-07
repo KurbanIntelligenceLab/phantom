@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__VsaeM88sobo_191_23to149,AccVideo,mv_mobile,square_10k,2.240368292838211,1.7512945387737737,1,53,53,9.58,1.7026615661607494,1,0.22303673755023534,0.04974538629705256,61.16327553145895,3.7178382626734674e-05,0.996054,99.590351,"[{""budget"":1,""evaded"":true,""score"":1.7026615661607494,""queries"":53,""seconds"":9.384,""linf_levels"":1}]"

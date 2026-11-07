@@ -1,0 +1,4 @@
+GenVidBench/Pair1_mv/ms
+GenVidBench/Pair1_mv/pika
+GenVidBench/Pair1_mv/t2vz
+GenVidBench/Pair1_mv/vc2

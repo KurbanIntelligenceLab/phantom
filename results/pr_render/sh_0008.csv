@@ -1,0 +1,2 @@
+task,role,pipe,dataset,fold,clip_id,generator,tau,score_clean,score_fo,score_zo,linf_fo,linf_zo,t_show,t_untouched,blocks_changed_zo,blocks_changed_untouched
+8,gallery,mv_cnn,gvb,0,t2vz-5a4a1e33-d503-506c-8c74-1e9c99d404ee,t2vz,1.2766129092154581,3.3801672232441193,3.1172230562459657,1.1142116204624604,8,12,3,5,8173,1023

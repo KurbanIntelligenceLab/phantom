@@ -1,0 +1,19 @@
+PRE-SPECIFIED PREDICTION: dose-response test of the shifted-lottery law on MV-CNN (review R2)
+Frozen 2026-10-11T17:50:54Z, after the shift probes (stage 1) and before any run of attack_mv_cnn_dose (stage 2).
+
+Direction: w sign(g) + (1 - w) n, g S3Cal, n ~ N(0, 1) redrawn at every realized check and held between
+checks, so every check lands on a fresh dense corner of the mixed step (phantom.attacks.MixedDirection).
+Attack: PGD as in the paper (100 sign steps of eps/4, a realized check every 10 steps, n = 10 checks), budget 1/255.
+Clips: MV-CNN, AIGVDBench, fold 0, the first 100 attack-set clips.
+Twin: the same attack at w = 0 (pgd_mix0_s3cal), on the same clips.
+Observable: dz50(w) = z50(w) - z50(w = 0), probit fits of evasion at 1/255 against the margin z (analysis/dose.py).
+
+Shift s(w): median over clips of the sign-symmetric slope probe at one gray level (analysis/pr_twin.shifts).
+PREDICTED dz50(w) = s(w) (shifted-lottery law, no free parameter):
+  w = 0.10   s = -0.00   (probe clips 200, source slope_mv_cnn_mix10)   predicted dz50 = -0.00
+  w = 0.20   s = +0.21   (probe clips 200, source slope_mv_cnn_mix20)   predicted dz50 = +0.21
+  w = 0.30   s = +0.53   (probe clips 200, source slope_mv_cnn_mix30)   predicted dz50 = +0.53
+  w = 0.40   s = +0.81   (probe clips 200, source slope_mv_cnn_mix40)   predicted dz50 = +0.81
+Tolerance: +-0.5 in dz50. A prediction holds if the observed dz50 lies within it.
+Slope: the least-squares slope of observed dz50 on s across the four weights is predicted to be 1.0, and
+holds if it lies within +-0.5.

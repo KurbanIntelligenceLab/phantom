@@ -1,0 +1,37 @@
+name: phantom
+# Frozen 2026-10-27 at the versions of the upstream project's cluster env (${PROJECT_ROOT}/Projects/the upstream project/.conda-env),
+# the env that produced the paper's results. Change a pin only with a version bump and a note in PROGRESS.md.
+# transformers 5.19-5.20 leave XCLIPVisionModel's weights random; src/phantom/pipelines.py (D3) and
+# third_party/vidaudit/vidaudit/detectors/d3.py load XCLIPModel(...).vision_model and assert no missing weights.
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5.4
+  - pandas=3.1.0
+  - scipy=1.18.0
+  - scikit-learn=1.9.1
+  - matplotlib=3.11.0
+  - tqdm=4.70.1
+  - ffmpeg
+  - pip
+  - pip:
+      - spectrum==0.10.0
+      - av==19.0.2
+      - imageio-ffmpeg==0.6.0
+      - opencv-python==5.0.0.93
+      - lpips==0.1.4
+      # torch via pip wheels pinned to the cu126 build (runs on any driver >= CUDA 12.0 and on CPU nodes)
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.14.1+cu126
+      - torchvision==0.29.1+cu126
+      - transformers==5.20.2
+      - datasets==5.1.0
+      - diffusers==0.41.0
+      - accelerate==1.15.0
+      - huggingface-hub==1.33.0
+      - safetensors==0.8.0
+      - tokenizers==0.23.3
+      - pillow==12.3.0
+      - sentencepiece==0.2.2
+      - protobuf==7.36.2

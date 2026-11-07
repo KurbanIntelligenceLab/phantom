@@ -1,0 +1,19 @@
+PRE-SPECIFIED PREDICTION: dose-response test of the shifted-lottery law on Flow-TS (review R2)
+Frozen 2026-10-12T00:38:02Z, after the shift probes (stage 1) and before any run of attack_flow_ts_dose (stage 2).
+
+Direction: w sign(g) + (1 - w) n, g its exact gradient, n ~ N(0, 1) redrawn at every realized check and held between
+checks, so every check lands on a fresh dense corner of the mixed step (phantom.attacks.MixedDirection).
+Attack: PGD as in the paper (100 sign steps of eps/4, a realized check every 10 steps, n = 10 checks), budget 1/255.
+Clips: Flow-TS, GenVidBench, fold 0, the first 200 attack-set clips (margins of clips 100-199 from dispersion_flow_ts_dose).
+Twin: the same attack at w = 0 (pgd_mix0), on the same clips.
+Observable: dz50(w) = z50(w) - z50(w = 0), probit fits of evasion at 1/255 against the margin z (analysis/dose.py).
+
+Shift s(w): median over clips of the sign-symmetric slope probe at one gray level (analysis/pr_twin.shifts).
+PREDICTED dz50(w) = s(w) (shifted-lottery law, no free parameter):
+  w = 0.03   s = +4.80   (probe clips 200, source slope_flow_ts_mix3)   predicted dz50 = +4.80
+  w = 0.07   s = +6.44   (probe clips 200, source slope_flow_ts_mix7)   predicted dz50 = +6.44
+  w = 0.12   s = +8.01   (probe clips 200, source slope_flow_ts_mix12)   predicted dz50 = +8.01
+  w = 0.20   s = +9.90   (probe clips 200, source slope_flow_ts_mix20)   predicted dz50 = +9.90
+Tolerance: +-0.5 in dz50. A prediction holds if the observed dz50 lies within it.
+Slope: the least-squares slope of observed dz50 on s across the four weights is predicted to be 1.0, and
+holds if it lies within +-0.5.

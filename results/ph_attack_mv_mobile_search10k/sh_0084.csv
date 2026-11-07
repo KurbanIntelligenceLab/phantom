@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__Bwue7tA80Nc_14_17to655,AccVideo,mv_mobile,square_10k,4.389959826387257,1.7512945387737737,1,358,358,126.0,1.7280051126950386,1,0.3730580302354017,0.1391722939231179,56.69527575262443,0.00017337944882456213,0.999036,99.766187,"[{""budget"":1,""evaded"":true,""score"":1.7280051126950386,""queries"":358,""seconds"":125.646,""linf_levels"":1}]"

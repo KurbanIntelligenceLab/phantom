@@ -1,0 +1,5 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+platform,aigvd,3,HunyuanVideo__GTiO2eeAdls_33_0to246,codec_mv,square,0.6319057868898628,,1,4,1.0,1.0
+platform,aigvd,3,HunyuanVideo__GTiO2eeAdls_33_0to246,codec_mv,square_eot,0.6319057868898628,,1,4,1.0,1.0
+platform,aigvd,3,Open-Sora__xW6nXlVtEMs_0_0to164,codec_mv,square,0.6319057868898628,,1,6,1.0,1.0
+platform,aigvd,3,Open-Sora__xW6nXlVtEMs_0_0to164,codec_mv,square_eot,0.6319057868898628,,1,4,1.0,1.0

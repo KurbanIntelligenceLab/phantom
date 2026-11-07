@@ -1,0 +1,13 @@
+Pre-registered prediction, frozen 2026-10-07T19:45:54Z, before job attack_codec_mv_neg was defined or run (no pgd_neg_s3 rows
+exist for Codec-MV anywhere).
+
+Codec-MV, fold 0, the 100 X6 clips per benchmark, evasion at 1/255. Attack: PGD with 10 realized checks along
+the NEGATED S3 proxy (family pgd_neg_s3), budgets 1,2,4,8. Twin: PGD along random directions with 10 checks
+(pgd_rand), as in analysis/pr_twin.py.
+
+Law (twin-relative): dz50 = z50(pgd_neg_s3) - z50(pgd_rand) ~= s_neg, where s_neg is the shift of the negated S3
+step measured by the sign-symmetric slope probe pr_slope_codec_mv_s3_x6 (t_levels=1, fold 0; no attack data):
+  GVB    s_neg = 0.34   (s of +g = 0.77, odd part 0.21)   -> predicted dz50 = 0.34
+  AIGVD  s_neg = 0.27   (s of +g = -0.08, odd part -0.14) -> predicted dz50 = 0.27
+Tolerance: |dz50 - s_neg| <= 0.5 (the law's band). A saturated cell (either rate outside 5-95%) is reported as
+unscored. Outcome to be reported as-is in the supplement, whichever way it lands.

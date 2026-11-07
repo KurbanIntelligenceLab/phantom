@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,gvb,0,pika-6349fca2-77cf-5a9c-85a4-d9215f58fab8,pika,mv_mobile,square_10k,2.5341241304078856,-0.8466027940424706,1,684,684,149.36,-0.9239001881665476,1,0.2761641983444024,0.07626666444720644,59.307456081051264,0.00010010564437834546,0.995085,99.442202,"[{""budget"":1,""evaded"":true,""score"":-0.9239001881665476,""queries"":684,""seconds"":149.125,""linf_levels"":1}]"

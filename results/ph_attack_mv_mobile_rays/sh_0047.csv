@@ -1,0 +1,3 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,gvb,0,ms-21691ae3-2256-5c69-af4f-c772ba9ea94c,ms,mv_mobile,rays_5k,6.1823687717531985,-0.8466027940424706,inf,,5000,2698.81,6.1823687717531985,,,,,,,,[]
+ok,gvb,0,pika-23ee62a1-f24a-52c9-9123-9dd1f5beaed8,pika,mv_mobile,rays_5k,5.550441894378233,-0.8466027940424706,inf,,5000,1736.2,5.550441894378233,,,,,,,,[]

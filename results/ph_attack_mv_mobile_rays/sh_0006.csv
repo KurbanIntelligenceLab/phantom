@@ -1,0 +1,3 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__tgeC2Va809U_40_0to115,AccVideo,mv_mobile,rays_5k,4.727518921182003,1.7512945387737737,inf,,5000,1230.26,4.727518921182003,,,,,,,,[]
+ok,aigvd,0,Cogvideox1.5__EwpoX4LFTiI_2_0to113,Cogvideox1.5,mv_mobile,rays_5k,2.1713949854826096,1.7512945387737737,1,24,24,8.43,1.721027666671405,1,0.9836485339431958,0.9675644383285985,48.274004628579675,9.934970876201987e-05,0.989539,99.742085,"[{""queries"":7,""linf_levels"":56},{""queries"":15,""linf_levels"":6},{""queries"":23,""linf_levels"":2},{""queries"":24,""linf_levels"":1}]"

@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,Wan2.1__j65BL67N4uk_24_0to202,Wan2.1,stream_mv,square_10k,2.9979001683294078,1.2748037332155229,1,687,687,169.28,1.2614897666491904,1,0.464628717253595,0.21587984489672113,54.78868263502353,0.0005773755838163197,0.998335,99.752125,"[{""budget"":1,""evaded"":true,""score"":1.2614897666491904,""queries"":687,""seconds"":169.025,""linf_levels"":1}]"

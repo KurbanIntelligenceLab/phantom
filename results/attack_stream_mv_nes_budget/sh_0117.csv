@@ -1,0 +1,3 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,gvb,0,pika-12ccf310-44b0-5c71-b146-002792affe7f,pika,stream_mv,nes_5k,3.2004545297736007,1.0108401551071085,inf,,4999,1039.39,1.3511710172256457,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.3511710172256457,""queries"":4999,""seconds"":1039.393}]"
+ok,gvb,0,pika-12ccf310-44b0-5c71-b146-002792affe7f,pika,stream_mv,nes_10k,3.2004545297736007,1.0108401551071085,inf,,9997,2043.92,1.227535083207228,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.227535083207228,""queries"":9997,""seconds"":2043.922}]"

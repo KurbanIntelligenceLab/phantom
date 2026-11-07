@@ -1,0 +1,4 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,aigvd,1,HunyuanVideo__fjv1TL9RoCQ_96_16to139,codec_mv,square,0.7003648316194518,1.0933027039918644,1,32,0.25,
+canon,aigvd,1,HunyuanVideo__fjv1TL9RoCQ_96_16to139,codec_mv,none,0.7003648316194518,0.6470821188220269,0,,,
+canon,aigvd,1,Open-Sora__tqconZpUoxk_3_0to185,codec_mv,none,0.7003648316194518,0.45990752539470603,0,,,

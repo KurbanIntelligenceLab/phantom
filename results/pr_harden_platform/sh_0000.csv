@@ -1,0 +1,5 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+platform,aigvd,0,AccVideo__BMWFenKnQR0_18_0to1538,codec_mv,square,0.6425422628849655,,1,4,0.0,1.0
+platform,aigvd,0,AccVideo__BMWFenKnQR0_18_0to1538,codec_mv,square_eot,0.6425422628849655,,1,4,1.0,1.0
+platform,aigvd,0,Cogvideox1.5__pa6-ExDVOYM_0_103to277,codec_mv,square,0.6425422628849655,,1,2,1.0,1.0
+platform,aigvd,0,Cogvideox1.5__pa6-ExDVOYM_0_103to277,codec_mv,square_eot,0.6425422628849655,,1,4,1.0,1.0

@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,HunyuanVideo__De1hOSoaW84_88_0to185,HunyuanVideo,mv_mobile,square_10k,3.8063889584364476,1.7512945387737737,1,733,733,224.75,1.7219748481329717,1,0.275469108201932,0.0758832295735677,59.32934554780278,4.087922934559174e-05,0.998481,98.441082,"[{""budget"":1,""evaded"":true,""score"":1.7219748481329717,""queries"":733,""seconds"":224.425,""linf_levels"":1}]"

@@ -1,0 +1,3 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,aigvd,0,AccVideo__BMWFenKnQR0_18_0to1538,codec_mv,none,0.6112953896991145,0.48956073171685277,0,,,
+canon,aigvd,0,Cogvideox1.5__pa6-ExDVOYM_0_103to277,codec_mv,none,0.6112953896991145,0.5164129279090698,0,,,

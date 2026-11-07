@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,HunyuanVideo__jqFVm3QUShA_65_0to334,HunyuanVideo,mv_cnn,square_10k,3.1536464977325345,0.6867828544828363,inf,,10000,3389.84,1.2355178243150076,,,,,,,,"[{""budget"":1,""evaded"":false,""score"":1.2355178243150076,""queries"":10000,""seconds"":3389.836}]"

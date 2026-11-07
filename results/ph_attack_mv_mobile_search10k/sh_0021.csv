@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,Open-Sora__Y6HKsPCkmVM_8_0to118,Open-Sora,mv_mobile,square_10k,1.9208276932656263,1.7512945387737737,1,4,4,1.86,0.8821321959871197,1,0.1348556599771638,0.01818604902787642,65.53342003298022,3.86256942874752e-06,0.999991,99.766175,"[{""budget"":1,""evaded"":true,""score"":0.8821321959871197,""queries"":4,""seconds"":1.403,""linf_levels"":1}]"

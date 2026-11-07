@@ -1,0 +1,4 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,gvb,4,t2vz-88325183-0061-5063-a89b-caed49b62538,codec_mv,square,1.1405801385584278,2.1085885922420466,16,40,0.0,
+canon,gvb,4,t2vz-88325183-0061-5063-a89b-caed49b62538,codec_mv,apgd_s3,1.1405801385584278,2.355624073475977,32,148,0.0625,
+canon,gvb,4,vc-69ba370a-b7ba-5817-8d78-41ea53367c2c,codec_mv,none,1.1405801385584278,1.1291020872036759,0,,,

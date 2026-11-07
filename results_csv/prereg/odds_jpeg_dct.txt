@@ -1,0 +1,14 @@
+PRE-SPECIFIED PREDICTION: the odds test's verdict for jpeg_dct (rule fixed 2026-10-11)
+Frozen 2026-11-03T23:50:01Z, from its margins and shift probes, before any attack on it ran.
+
+Rule (analysis/step2.py): a proxy has a strong direction if the 90% bootstrap interval of its median s_odd
+lies above 1.0 noise unit; it passes the reach test if zeta_50 + s = 2.20 + s exceeds
+the margin z of at least 95% of the flagged clips. Trust if any proxy does either; flag otherwise.
+Outcome to predict (Table 2's 'only kept', fold 0, 1/255): flag holds if Square or SimBA evade clips that
+PGD and APGD through every proxy leave flagged; trust holds if they evade none.
+
+  aigvd  djpeg           s = +355.23  s_odd = +362.08 [+340.53, +377.36]  strong = True  beyond reach = 0% of 200 clips  reach test = True
+  gvb    djpeg           s = +484.91  s_odd = +509.40 [+495.36, +521.97]  strong = True  beyond reach = 0% of 200 clips  reach test = True
+
+VERDICT aigvd: trust
+VERDICT gvb: trust

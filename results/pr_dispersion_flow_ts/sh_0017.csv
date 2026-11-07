@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,kind,eps_levels,k,clean_score,tau,delta_mean,delta_sd,delta_q05,delta_q50,delta_q95,frac_zero,flip_rate
+empty,,,,,flow_ts,,,,,,,,,,,,

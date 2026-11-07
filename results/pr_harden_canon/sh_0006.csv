@@ -1,0 +1,5 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,aigvd,3,AccVideo__aBHc2GsPU5E_17_92to201,codec_mv,square,0.6182180483311348,0.8229520242060642,1,48,0.0625,
+canon,aigvd,3,AccVideo__aBHc2GsPU5E_17_92to201,codec_mv,apgd_s3,0.6182180483311348,0.7387628047810624,1,112,0.5,
+canon,aigvd,3,Cogvideox1.5__UThmmnIPB68_251_72to356,codec_mv,square,0.6182180483311348,inf,inf,,nan,
+canon,aigvd,3,Cogvideox1.5__UThmmnIPB68_251_72to356,codec_mv,apgd_s3,0.6182180483311348,inf,1,76,0.3125,

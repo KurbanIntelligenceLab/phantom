@@ -1,0 +1,18 @@
+PRE-SPECIFIED PREDICTION: the odds test's verdict for mv_mobile (2026-10-11)
+Frozen 2026-10-12T05:54:33Z, from its margins and shift probes, before any attack on it ran.
+
+Rule (analysis/step2.py): a proxy has a strong direction if the 90% bootstrap interval of its median s_odd
+lies above 1.0 noise unit; it passes the reach test if zeta_50 + s = 2.20 + s exceeds
+the margin z of at least 95% of the flagged clips. Trust if any proxy does either; flag otherwise.
+Outcome to predict (Table 2's 'only kept', fold 0, 1/255): flag holds if Square or SimBA evade clips that
+PGD and APGD through every proxy leave flagged; trust holds if they evade none.
+
+  aigvd  RAFT            s = +0.77  s_odd = -0.05 [-0.20, +0.13]  strong = False  beyond reach = 57% of 200 clips  reach test = False
+  aigvd  S3              s = +1.08  s_odd = +0.08 [-0.08, +0.23]  strong = False  beyond reach = 52% of 200 clips  reach test = False
+  aigvd  S3Cal           s = +1.28  s_odd = +0.18 [+0.04, +0.32]  strong = False  beyond reach = 49% of 200 clips  reach test = False
+  gvb    RAFT            s = -0.55  s_odd = -0.04 [-0.14, +0.10]  strong = False  beyond reach = 98% of 200 clips  reach test = False
+  gvb    S3              s = -0.66  s_odd = -0.07 [-0.20, -0.01]  strong = False  beyond reach = 98% of 200 clips  reach test = False
+  gvb    S3Cal           s = -0.45  s_odd = +0.14 [-0.09, +0.20]  strong = False  beyond reach = 98% of 200 clips  reach test = False
+
+VERDICT aigvd: flag
+VERDICT gvb: flag

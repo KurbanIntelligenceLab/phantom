@@ -1,0 +1,5 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+platform,aigvd,1,AccVideo__2cHhP3SNaRk_50_19to132,codec_mv,square,0.7091257406286569,,1,3,0.0,0.0
+platform,aigvd,1,AccVideo__2cHhP3SNaRk_50_19to132,codec_mv,square_eot,0.7091257406286569,,1,16,1.0,0.0
+platform,aigvd,1,Cogvideox1.5__HSYaEBcl8xI_0_0to131,codec_mv,square,0.7091257406286569,,1,2,1.0,1.0
+platform,aigvd,1,Cogvideox1.5__HSYaEBcl8xI_0_0to131,codec_mv,square_eot,0.7091257406286569,,1,4,1.0,1.0

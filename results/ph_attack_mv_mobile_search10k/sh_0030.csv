@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__9FtLnj-te7M_35_0to181,AccVideo,mv_mobile,square_10k,3.2408603511435037,1.7512945387737737,1,421,421,136.19,1.727766456181068,1,0.31219467506144105,0.09746551513671875,58.2422937834884,0.00021499115973711014,0.986369,99.528364,"[{""budget"":1,""evaded"":true,""score"":1.727766456181068,""queries"":421,""seconds"":135.802,""linf_levels"":1}]"

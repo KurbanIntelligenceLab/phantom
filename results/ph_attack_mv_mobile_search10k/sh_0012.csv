@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,AccVideo__tgeC2Va809U_40_0to115,AccVideo,mv_mobile,square_10k,4.727518921182003,1.7512945387737737,1,1679,1679,461.32,1.7453749260546911,1,0.4690518726919914,0.2200096592758641,54.70638612417895,0.0007418736349791288,0.996537,97.308867,"[{""budget"":1,""evaded"":true,""score"":1.7453749260546911,""queries"":1679,""seconds"":461.025,""linf_levels"":1}]"

@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: pytest (python ${{ matrix.python-version }}, latest PyAV)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the package and test deps
+        # PyAV ships its own FFmpeg (with libx264), so no system ffmpeg is required.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+      - name: Run tests
+        run: pytest -q
+
+  floor:
+    name: pytest (minimum supported PyAV, av 14)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with the declared PyAV floor
+        # --only-binary forbids the source build (no ffmpeg dev headers on the runner) and
+        # makes pip pick the newest 14.x that ships a wheel for this interpreter.
+        run: |
+          python -m pip install --upgrade pip
+          pip install --only-binary=:all: "av>=14,<15" numpy pytest tqdm
+          pip install -e . --no-deps
+      - name: Run tests
+        run: pytest -q

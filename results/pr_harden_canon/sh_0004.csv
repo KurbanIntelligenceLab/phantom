@@ -1,0 +1,4 @@
+mode,dataset,fold,clip_id,pipe,family,tau,clean_score,cte,queries,survival,clean_flip
+canon,aigvd,2,AccVideo___7LXB5T6hKc_11_0to154,codec_mv,square,0.6073709744889535,0.735914617490607,1,24,0.625,
+canon,aigvd,2,AccVideo___7LXB5T6hKc_11_0to154,codec_mv,apgd_s3,0.6073709744889535,0.6337095220570507,1,24,0.125,
+canon,aigvd,2,Cogvideox1.5__LmBZ5VasP_k_10_0to134,codec_mv,none,0.6073709744889535,0.575462069157929,0,,,

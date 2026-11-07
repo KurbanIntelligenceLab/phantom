@@ -1,0 +1,2 @@
+Icons: Noto Emoji (https://github.com/googlefonts/noto-emoji), files 2D/png/512/emoji_u1f525.png (fire) and emoji_u2744.png (snowflake).
+GitHub lists the repository licence as SIL OFL 1.1 (LICENSE here); the README states that image resources are under Apache 2.0. Both permit this use.

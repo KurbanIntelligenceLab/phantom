@@ -1,0 +1,2 @@
+status,dataset,fold,clip_id,generator,pipe,family,clean_score,tau,cte,queries,total_queries,seconds,final_score,linf_levels,rmse_levels,changed_frac,psnr,lpips,ssim,vmaf,trace
+ok,aigvd,0,Pyramid-Flow__GjY2KufqH30_2_0to359,Pyramid-Flow,mv_mobile,square_10k,3.8798905834506563,1.7512945387737737,1,48,48,19.29,1.733505093077293,1,0.314475364767374,0.09889475504557292,58.179071017800155,0.00014315427688416094,0.982215,96.828346,"[{""budget"":1,""evaded"":true,""score"":1.733505093077293,""queries"":48,""seconds"":18.85,""linf_levels"":1}]"
