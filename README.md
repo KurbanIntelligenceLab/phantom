@@ -148,6 +148,7 @@ analysis/           summaries and every value of the paper
 paper/figsrc/       figure scripts (output in paper/fig/)
 manifests/          clips, folds and attack sets
 scripts/            reproduce.sh and run.sh
+docs/supplementary/ the appendix pages behind the paper's "(our repository)" pointers
 ```
 
 ## Responsible use
