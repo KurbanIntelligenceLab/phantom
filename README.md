@@ -105,7 +105,7 @@ through every proxy, **All** runs every attack of the paper together, and the **
 | CLIP-LP∘H.264 | 49% | 44% | 5 pts | 19% | 16% | 3 pts |
 | STREAM | 2% | 2% | 0 pts | 0% | 0% | 0 pts |
 | Fusion-LR | 0% | 0% | 0 pts | 0% | 0% | 0 pts |
-| Fusion-OR | 8% | 6% | 2 pts | 2% | 1% | 1 pts |
+| Fusion-OR | 8% | 6% | 2 pts | 2% | 1% | 1 pt |
 
 The first four detectors decide from motion vectors alone, and the rest are the control detectors. The largest phantom in
 each column is in bold. The paper adds 95% intervals, budgets up to 8/255, folds 1 to 4 and each
