@@ -1,5 +1,5 @@
 name: phantom
-# Frozen 2026-10-27 at the versions of the upstream project's cluster env (${PROJECT_ROOT}/Projects/the upstream project/.conda-env),
+# Frozen 2026-10-27 at the versions of the cluster env that ran the experiments,
 # the env that produced the paper's results. Change a pin only with a version bump and a note in PROGRESS.md.
 # transformers 5.19-5.20 leave XCLIPVisionModel's weights random; src/phantom/pipelines.py (D3) and
 # third_party/vidaudit/vidaudit/detectors/d3.py load XCLIPModel(...).vision_model and assert no missing weights.

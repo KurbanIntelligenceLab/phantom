@@ -82,7 +82,7 @@ def read_manifest():
 
 def job_json(job: str, shard: int = 0) -> str:
     """Path of a job's JSON shard: results/<job>/ when this checkout made it, else inputs/<job>/, where shards that
-    another checkout made are shipped with the code (results/ is never pushed; the readouts of the split from the upstream project)."""
+    another checkout made are shipped with the code (results/ is never pushed; for example the readouts trained before this project split from its parent)."""
     name = f"sh_{int(shard):04d}.json"
     made = os.path.join("results", job, name)
     return made if os.path.exists(made) else os.path.join("inputs", job, name)

@@ -25,6 +25,7 @@ HISTORY = os.path.expanduser("~/.local/share/slurmboard/history")
 CLUSTERS = ("cluster", "cluster")
 OUT = os.path.join(ROOT, "results_csv", "compute", "compute_hours.csv")
 GPU_TYPE = {("cluster", "gpu"): "A100-40GB", ("cluster", "v100"): "V100-32GB"}
+RUN_DIR = os.environ.get("RUN_DIR", "")  # the cluster folder the runs were submitted from; empty counts every task
 
 
 def tasks() -> pd.DataFrame:
@@ -36,7 +37,7 @@ def tasks() -> pd.DataFrame:
         con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
         sub = {}
         for jid, workdir, line, part in con.execute("select jobid, workdir, submit_line, partition from submit"):
-            if workdir and workdir.rstrip("/").endswith("/the upstream project"):
+            if workdir and workdir.rstrip("/").endswith(RUN_DIR):
                 m = re.search(r"--gpus(?:-per-task|-per-node)?=(?:\w+:)?(\d+)", line or "")
                 sub[jid] = (int(m.group(1)) if m else 0, part)
         for jid, name, state, elapsed, data in con.execute("select jobid, name, state, elapsed_s, data from jobs"):

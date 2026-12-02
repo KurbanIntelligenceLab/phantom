@@ -1,3 +1,6 @@
+# This file ports STREAM (github.com/ZzAR0/STREAM): its StreamFusionModel unchanged and its data loader in numpy.
+# STREAM is released under the GNU Lesser General Public License 2.1, so this file is too (LICENSES/LGPL-2.1.txt),
+# not under the repository's MIT license.
 """STREAM (Zhu et al., ICML 2026), the compressed-domain AIGV detector of github.com/ZzAR0/STREAM,
 ported onto the harness's canonical clip.
 

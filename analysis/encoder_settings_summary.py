@@ -62,6 +62,11 @@ def es_keys() -> dict:
             keys[f"es.xfer.{pipe}"] = pct(float((t[flagged].score < t[flagged].tau).mean())) if flagged.any() else "--"
             keys[f"es.xfer.flagged.{pipe}"] = pct(float(flagged.mean())) if len(t) else "--"
             keys[f"es.xfer.n.{pipe}"] = str(t.groupby(["dataset", "clip_id", "family"]).ngroups)
+    ev = [float(v.rstrip("%").rstrip("\\")) for k, v in keys.items() if k.startswith("es.choice.evade.") and v != "--"]
+    if ev:                                     # range over every detector and benchmark pair (abstract, Sec. 5)
+        keys["es.choice.evade.min"] = f"{min(ev):.0f}\\%"
+        keys["es.choice.evade.max"] = f"{max(ev):.0f}\\%"
+        keys["es.choice.evade.npairs"] = str(len(ev))
     return keys
 
 
