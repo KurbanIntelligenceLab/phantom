@@ -18,7 +18,10 @@ authors: &authors
     given-names: Hasan
     affiliation: "College of Science and Engineering, Hamad Bin Khalifa University"
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video"
   authors: *authors
-  year: 2027
+  journal: "arXiv preprint arXiv:XXXX.XXXXX"
+  year: 2026
+  doi: "10.48550/arXiv.XXXX.XXXXX"
+  url: "https://arxiv.org/abs/XXXX.XXXXX"

@@ -27,8 +27,8 @@ test = ["pytest>=7", "tqdm>=4"]
 mv-extractor = "mv_extractor.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/ANONYMIZED/mv-extractor"
-Issues = "https://github.com/ANONYMIZED/mv-extractor/issues"
+Homepage = "https://github.com/KurbanIntelligenceLab/mv-extractor"
+Issues = "https://github.com/KurbanIntelligenceLab/mv-extractor/issues"
 
 [tool.setuptools.packages.find]
 include = ["mv_extractor*"]

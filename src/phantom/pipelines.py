@@ -1,7 +1,7 @@
 """Detector pipelines f = h . phi . S . Q (paper Sec. 3.1), on the official VidAudit detectors.
 
 Every feature extractor phi is the official VidAudit implementation (third_party/vidaudit, i.e.
-github.com/ANONYMIZED/vidaudit): model loading, preprocessing and feature math are
+github.com/KurbanIntelligenceLab/vidaudit): model loading, preprocessing and feature math are
 called from vidaudit, never re-implemented. The one protocol difference: a VidAudit detector
 decodes its own frame sample from an mp4, whereas here it receives the canonical clip
 (``clips.load_clip``: uint8 ``[T, H, W, 3]``, T = 12 at 8 fps, 512 x 512) and applies its own

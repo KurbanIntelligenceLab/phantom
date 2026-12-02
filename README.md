@@ -22,7 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="#citation"><img alt="Paper" src="https://img.shields.io/badge/Paper-arXiv-B31B1B?style=flat-square&logo=arxiv&logoColor=white"></a>
+  <a href="https://arxiv.org/abs/XXXX.XXXXX"><img alt="Paper" src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-B31B1B?style=flat-square&logo=arxiv&logoColor=white"></a>
+  <a href="https://github.com/KurbanIntelligenceLab/phantom/releases/tag/v1.0"><img alt="Weights" src="https://img.shields.io/badge/Weights-release%20v1.0-24292F?style=flat-square&logo=github&logoColor=white"></a>
   <a href="#results"><img alt="Results" src="https://img.shields.io/badge/Per--clip%20results-included-2EA44F?style=flat-square"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-0A7BBB?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
@@ -32,6 +33,7 @@
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#results"><b>Results</b></a> &nbsp;·&nbsp;
   <a href="#running-the-experiments"><b>Experiments</b></a> &nbsp;·&nbsp;
+  <a href="#weights"><b>Weights</b></a> &nbsp;·&nbsp;
   <a href="#the-odds-test"><b>Odds test</b></a> &nbsp;·&nbsp;
   <a href="#repository-layout"><b>Layout</b></a> &nbsp;·&nbsp;
   <a href="#citation"><b>Citation</b></a>
@@ -125,7 +127,71 @@ Each task writes one file to `results/<run>/`. To run a whole run, submit its ta
 as a Slurm array that calls `scripts/run.sh` with the array index. `scripts/reproduce.sh` then picks up the new files.
 
 The experiments read GenVidBench and AIGVDBench, which their authors distribute. `manifests/` lists every clip we use
-and its fold. The trained detectors and surrogates will be published with the release.
+and its fold. The readouts ship in `results/`, and the trained models are files of the release ([Weights](#weights)).
+
+## Weights
+
+The trained models are files of the [v1.0 release](https://github.com/KurbanIntelligenceLab/phantom/releases/tag/v1.0).
+They are not new detectors. They are our retrained copies of published detectors, trained on the folds of this paper:
+STREAM and its motion-vector branch STREAM-MV, retrained with STREAM's released code, and MV-MobileNet, which we
+reimplemented from the paper of Grönquist et al. With them come the small CNN MV-CNN and our proxies and surrogates.
+
+Download them and unpack them into the layout that the code reads:
+
+```bash
+gh release download v1.0 --repo KurbanIntelligenceLab/phantom --pattern 'phantom-weights-*.tar' --pattern SHA256SUMS
+sha256sum -c SHA256SUMS
+mkdir -p "$DATA_DIR/phantom"
+for f in phantom-weights-*.tar; do tar -xf "$f" -C "$DATA_DIR/phantom"; done
+```
+
+| Archive | Contents | Size |
+|:---|:---|---:|
+| `phantom-weights-mvcnn-mvmobilenet.tar` | MV-CNN (`mvcnn/`) and MV-MobileNet (`mvmobile/`) | 67 MB |
+| `phantom-weights-stream.tar` | STREAM (`stream/stream/`) and STREAM-MV (`stream/stream_mv/`) | 1.5 GB |
+| `phantom-weights-proxies-surrogates.tar` | the proxies S1 and S2 of Codec-MV and the end-to-end surrogates of MV-CNN and STREAM-MV (`surrogates/`) | 132 MB |
+
+`SHA256SUMS` holds the SHA-256 of each archive. `MANIFEST.csv`, also in the release, lists every file inside them with
+its size and SHA-256.
+
+```
+62c3eea86c023c9a537d0c90f50f4d921206f7adbb27912215976a7745229c40  phantom-weights-mvcnn-mvmobilenet.tar
+56fe895946086c1f07ed44bc984536c50b8a9499a6eb8aab7bfbaa0c7784f879  phantom-weights-proxies-surrogates.tar
+8dce9984bdad9b4bc9b81346f3ed997aa3d2220db1dd7be9f1d209a69cbc0fd0  phantom-weights-stream.tar
+```
+
+**Layout.** `<benchmark>` is `gvb` (GenVidBench, Pair 1 split) or `aigvd` (AIGVDBench), and `fold<k>` is the model
+that is evaluated on fold `k`.
+
+- `mvcnn/<benchmark>/fold<k>.pt`: MV-CNN, three 3×3 convolutions over the H.264 macroblock motion field of 11 frames
+  (paper Sec. 3.1 and App. B.2).
+- `mvmobile/<benchmark>/fold<k>.pt`: MV-MobileNet, a MobileNetV3-small over six motion channels per inter frame,
+  trained from scratch.
+- `stream/stream/<benchmark>/fold<k>.pt` and `stream/stream_mv/<benchmark>/fold<k>.pt`: STREAM's fusion model and its
+  motion-vector branch, both from torchvision's ImageNet-pretrained ResNet-18.
+- `surrogates/s1/<benchmark>/fold<k>_n<size>.pt` and `surrogates/s2/...`: the proxies S1 (a per-frame CNN) and S2 (a
+  spatiotemporal 3D CNN), which regress Codec-MV's 13 motion statistics from pixels. They were trained on 1,000, 5,000
+  or 20,000 clips, and the attacks load 20,000 (env `SURROGATE_N`).
+- `surrogates/sscore/<benchmark>/fold0.pt` and `surrogates/sscore_stream_mv/<benchmark>/fold0.pt`: the learned
+  end-to-end surrogates of MV-CNN and STREAM-MV.
+
+Each MV-CNN, MV-MobileNet and STREAM model has its `.json` training log next to it. The proxies S3 and S3Cal and the
+RAFT proxy need no trained weights. The readouts of every pipeline, including the held-out JPEG/DCT detector, ship in
+`results/pr_readouts_*/` and `results/ph_readouts_*/`.
+
+**Training data and folds.** Each benchmark is split into five folds by a hash of the prompt key, so clips that share
+a prompt stay in one fold. `fold<k>` was trained on the other four folds. The paper's main results use fold 0, and the
+surrogates were trained on folds 1 to 4 only. Inputs are 11 frames of 512×512 pixels at about 8 frames per second.
+`manifests/` lists every clip and its fold.
+
+**Intended use.** These models are for research on the robustness evaluation of detectors of AI-generated video:
+rerunning the paper's attacks and measurements, testing a new attack or proxy, or checking an evaluation before it is
+trusted. They are not production detectors, and the paper shows that their gradient evaluations overstate their
+robustness.
+
+**Licenses.** The weights are under CC BY 4.0. They were trained on GenVidBench (Apache 2.0) and AIGVDBench
+(CC BY 4.0). STREAM and STREAM-MV follow STREAM's architecture, whose code is under the GNU LGPL 2.1, and start from
+torchvision's ImageNet-pretrained ResNet-18.
 
 ## The odds test
 
@@ -160,17 +226,19 @@ to pass generated clips off as real.
 ## Citation
 
 ```bibtex
-@inproceedings{phantom2027,
-  title     = {Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video},
-  author    = {Cakiroglu, Mert Onur and Buxton, Elham and Dalkilic, Mehmet and Kurban, Hasan},
-  booktitle = {<venue>},
-  year      = {2027}
+@article{cakiroglu2026phantom,
+  title   = {Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video},
+  author  = {Cakiroglu, Mert Onur and Buxton, Elham and Dalkilic, Mehmet and Kurban, Hasan},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
 }
 ```
 
 ## License
 
 The code is released under the [MIT License](LICENSE). The folders in `third_party/` keep their own licenses.
+`src/phantom/stream.py` ports the code of [STREAM](https://github.com/ZzAR0/STREAM) and is under its license, the
+[GNU LGPL 2.1](LICENSES/LGPL-2.1.txt). The weights in the release are under CC BY 4.0.
 The benchmark clips follow the terms of GenVidBench and AIGVDBench.
 
 ## Acknowledgements

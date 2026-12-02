@@ -11,7 +11,7 @@ Modules (data flow top to bottom; contracts in each module docstring):
     tests/        plain-assert tests: python -m phantom.tests.run_tests
 
 Detectors, the canonical H.264 recipe and the readout are the official VidAudit implementation
-(third_party/vidaudit, github.com/ANONYMIZED/vidaudit), called rather than re-implemented;
+(third_party/vidaudit, github.com/KurbanIntelligenceLab/vidaudit), called rather than re-implemented;
 phantom adds the realized/differentiable split, the protocol and the attacks.
 """
 
