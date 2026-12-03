@@ -1,0 +1,4 @@
+{"dataset": "gvb", "fold": 0, "clip_id": "ms-3c4d37b5-b532-5f32-b57d-57cb399a74e5", "family": "pgd_s3", "tau": 1.1420146844976546, "checks": [["b9141a96f85e48ff", 1.5789401669765355], ["bdfb67cb30cf915c", 1.419790626957854], ["1cbd9f4aa7afed5a", 2.583506886475702], ["7877f7c5df845b8c", 1.5299591188341122], ["4db1aef7ce1088b3", 1.0039064575514232]]}
+{"dataset": "gvb", "fold": 0, "clip_id": "ms-3c4d37b5-b532-5f32-b57d-57cb399a74e5", "family": "pgd_rand", "tau": 1.1420146844976546, "checks": [["23474ea86fd1a9b7", 0.9144964365740575]]}
+{"dataset": "gvb", "fold": 0, "clip_id": "pika-6bf0e08f-47ac-5f85-bb11-30f74cb3ff73", "family": "pgd_s3", "tau": 1.1420146844976546, "checks": [["e914774d1c39d9da", 0.8274042074951597]]}
+{"dataset": "gvb", "fold": 0, "clip_id": "pika-6bf0e08f-47ac-5f85-bb11-30f74cb3ff73", "family": "pgd_rand", "tau": 1.1420146844976546, "checks": [["4a329314fbaa0aee", 1.1201665800020004]]}

@@ -1,0 +1,4 @@
+{"dataset": "aigvd", "fold": 0, "clip_id": "AccVideo__BMWFenKnQR0_18_0to1538", "family": "pgd_s3", "tau": 0.6425422628849655, "checks": [["45c9378d21fe0b2d", 0.7580640955456541], ["12b2e1f4c9474fbe", 0.5796677910092254]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "AccVideo__BMWFenKnQR0_18_0to1538", "family": "pgd_rand", "tau": 0.6425422628849655, "checks": [["ae5913500178174f", 0.4951298755390483]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Cogvideox1.5__pa6-ExDVOYM_0_103to277", "family": "pgd_s3", "tau": 0.6425422628849655, "checks": [["bb54ec3913c186f7", 0.3810863136598157]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Cogvideox1.5__pa6-ExDVOYM_0_103to277", "family": "pgd_rand", "tau": 0.6425422628849655, "checks": [["ba3b4d5112b15c6e", 0.6426975477527379], ["8e43429608867e69", 0.47939103853522447]]}

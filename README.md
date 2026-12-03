@@ -49,7 +49,8 @@ so gradient attacks along it evade by chance, while **searches** that only read 
 leaves flagged. We call the gap **phantom robustness**.
 
 This repository holds the code of every detector, proxy, attack and measurement in the paper, a recipe for every run,
-the per-clip results behind every number, and one script that rebuilds the numbers and figures from those results.
+the per-clip results behind every number, and one script that rebuilds every number and the plotted figures
+from those results. Figures that show video frames need the benchmark clips, which we do not redistribute.
 
 <p align="center">
   <img alt="Phantom robustness on one clip" src="docs/assets/teaser.jpg" width="100%">
@@ -70,7 +71,7 @@ the per-clip results behind every number, and one script that rebuilds the numbe
 ```bash
 git clone https://github.com/KurbanIntelligenceLab/phantom.git
 cd phantom
-pip install -r requirements-analysis.txt     # rebuild the numbers and figures (CPU only)
+pip install -r requirements-analysis.txt     # rebuild the numbers and plotted figures (CPU only)
 conda env create -f environment.yml          # run the experiments (PyTorch, FFmpeg, GPU)
 ```
 

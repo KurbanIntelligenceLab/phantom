@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild every number and figure of the paper from the per-clip results in results/ and results_csv/merged/.
+# Rebuild every number and the plotted figures of the paper from the per-clip results in results/ and
+# results_csv/merged/ (figures that show video frames need the benchmark clips, which are not redistributed).
 # CPU only, a few minutes on a laptop. Messages of each step go to logs/reproduce.log.
 set -euo pipefail
 cd "$(dirname "$0")/.."

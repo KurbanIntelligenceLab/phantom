@@ -1,0 +1,6 @@
+{"dataset": "aigvd", "fold": 0, "clip_id": "HunyuanVideo__Qkf6DmYo1x8_1_232to526", "family": "pgd_sflow", "tau": 1.2748037332155229, "checks": [["30a31f0dc1fb6e8f", 1.958396508203133], ["2577fad8aa9546b6", 2.253641889242595], ["20c8d99d1a73ad83", 1.1997569955942855]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "HunyuanVideo__Qkf6DmYo1x8_1_232to526", "family": "pgd_rand", "tau": 1.2748037332155229, "checks": [["36c63ffc254e3b7f", 0.5277440440202457]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "HunyuanVideo__Qkf6DmYo1x8_1_232to526", "family": "apgd_sflow", "tau": 1.2748037332155229, "checks": [["af4822d7327c1fe8", 0.9483207634560219]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Open-Sora__XzH8vNhYKNE_28_37to367", "family": "pgd_sflow", "tau": 1.2748037332155229, "checks": [["58006261e98ae672", 1.3736847027420191], ["7a5c429faa80b069", 1.356275672626154], ["1021b5db01ea38aa", 1.824673804945061], ["caa90ad04cfede69", 1.3318695646416785], ["5e47fb730291f050", 0.9579781674507971]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Open-Sora__XzH8vNhYKNE_28_37to367", "family": "pgd_rand", "tau": 1.2748037332155229, "checks": [["a0387ae4b4d4f54b", 0.9174277679981523]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Open-Sora__XzH8vNhYKNE_28_37to367", "family": "apgd_sflow", "tau": 1.2748037332155229, "checks": [["d89962143cde888f", 1.016477531848022]]}

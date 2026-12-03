@@ -1,0 +1,4 @@
+{"dataset": "aigvd", "fold": 0, "clip_id": "HunyuanVideo__LqTqAUH7SAw_178_0to145", "family": "pgd_s3", "tau": 0.6425422628849655, "checks": [["301d70fba56b8a64", 0.5681008316746929]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "HunyuanVideo__LqTqAUH7SAw_178_0to145", "family": "pgd_rand", "tau": 0.6425422628849655, "checks": [["749446478c0afc06", 0.5533741730988297]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Pyramid-Flow__6qmp8ye5I_U_85_25to139", "family": "pgd_s3", "tau": 0.6425422628849655, "checks": [["c076d5a07be969c2", 0.3622879451285157]]}
+{"dataset": "aigvd", "fold": 0, "clip_id": "Pyramid-Flow__6qmp8ye5I_U_85_25to139", "family": "pgd_rand", "tau": 0.6425422628849655, "checks": [["f0b57059ee0c2e8d", 0.5517618496277064]]}
